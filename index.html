@@ -11,7 +11,7 @@ function z(a){var b={tagName:a.tagName.toUpperCase(),attributes:{}},c=["role","j
 window.addEventListener("request_window_open",a=>{var b=a.detail;r.then(c=>{c.sendMessage("REQUEST_WINDOW_OPEN",{url:b.url,target:b.target,features:b.features})})});window.sandboxConsoleLog=(a,b)=>{r.then(c=>{c.sendMessage("CONSOLE_LOG",{logLevel:a,message:b})})};if(document.querySelector('meta[name="enable-onep-api"]')?.getAttribute("content")==="true"){let a=!1;window.claimPortReady=()=>{if(a)return null;a=!0;return u}}window.logError=x;}).call(this);</script><script>(function(){window.open=(a,b,d)=>{var c;a&&(c=a instanceof URL?a.toString():String(a));window.dispatchEvent(new CustomEvent("request_window_open",{detail:{url:c,target:b,features:d}}));return null};var e,f,g;function h(a){a.button===0&&((e=a=(a.target instanceof Element?a.target:null)?.closest("a")??void 0)?(a=a.getBoundingClientRect(),f=a.left,g=a.top):g=f=void 0)}function k(){g=f=e=void 0}window.addEventListener("pointerdown",h,!0);window.addEventListener("mousedown",h,!0);
 window.addEventListener("pointercancel",k,!0);
 window.addEventListener("click",a=>{var b=(a.target instanceof Element?a.target:null)?.closest("a"),d=b?.getBoundingClientRect();d=a.detail>0&&b!=null&&e===b&&d!==void 0&&f!==void 0&&g!==void 0&&(Math.abs(d.left-f)>5||Math.abs(d.top-g)>5);k();if(b&&b.hasAttribute("href")){b=b.getAttribute("href")??"";var c=b.trim();c.startsWith("#")||(c=c.replace(/[\u0000-\u0020]+/g,""),c===""||/^javascript:/i.test(c)?a.preventDefault():d||a.defaultPrevented?(a.preventDefault(),a.stopPropagation()):(a.preventDefault(),
-a.stopPropagation(),window.dispatchEvent(new CustomEvent("request_window_open",{detail:{url:b,target:"_blank"}}))))}},!0);}).call(this);</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><title>Quahog Arena 3D — Dota 2 MOBA</title><script type="module" crossorigin="">
+a.stopPropagation(),window.dispatchEvent(new CustomEvent("request_window_open",{detail:{url:b,target:"_blank"}}))))}},!0);}).call(this);</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><title>Generated Interactive Widget</title><script type="module" crossorigin="">
 import { jsx, jsxs, Fragment } from 'https://widgetlibs.static.usercontent.goog/react/jsx-runtime-Dc9ViRTo.js';
 import * as React from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
 import React__default, { useRef, useState, useCallback, useEffect } from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
@@ -1321,6 +1321,63 @@ const TooltipContent = React.forwardRef(({ className, sideOffset = 4, ...props }
 ));
 TooltipContent.displayName = TooltipPrimitive.Content.displayName;
 
+const WEBRTC_ICE_SERVERS = [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" },
+  { urls: "stun:stun2.l.google.com:19302" },
+  { urls: "stun:stun3.l.google.com:19302" },
+  { urls: "stun:stun4.l.google.com:19302" },
+  { urls: "stun:global.stun.twilio.com:3478" }
+];
+const PEER_SIGNAL_SERVERS = [
+  {
+    label: "0.peerjs.com (Cloud #1)",
+    options: {
+      host: "0.peerjs.com",
+      port: 443,
+      path: "/",
+      secure: true,
+      config: { iceServers: WEBRTC_ICE_SERVERS }
+    }
+  },
+  {
+    label: "peerjs-server.herokuapp.com (Cloud #2)",
+    options: {
+      host: "peerjs-server.herokuapp.com",
+      port: 443,
+      path: "/",
+      secure: true,
+      config: { iceServers: WEBRTC_ICE_SERVERS }
+    }
+  },
+  {
+    label: "Default PeerJS Broker (#3)",
+    options: {
+      secure: true,
+      config: { iceServers: WEBRTC_ICE_SERVERS }
+    }
+  }
+];
+function formatPeerErrorReason(err) {
+  const errType = String(err?.type || "");
+  const rawMsg = String(err?.message || err || "");
+  if (errType === "peer-unavailable") {
+    return "Комната с таким кодом не найдена или хост уже вышел из сети.";
+  }
+  if (errType === "unavailable-id") {
+    return "Этот код комнаты уже занят — попробуйте создать новый код.";
+  }
+  if (errType === "network" || errType === "server-error" || errType === "socket-error") {
+    return `Сигнальный сервер PeerJS недоступен (${errType || "network"}). Используйте прямой режим без сервера ниже.`;
+  }
+  if (errType === "webrtc") {
+    return "Брандмауэр или NAT заблокировал P2P-канал WebRTC. Попробуйте прямой обмен кодами ниже.";
+  }
+  if (errType === "browser-incompatible") {
+    return "Браузер не поддерживает WebRTC для P2P-соединения.";
+  }
+  return rawMsg ? `Сбой сети (${errType || "error"}): ${rawMsg}` : "Не удалось подключиться к сигнальному серверу. Используйте прямой P2P-режим.";
+}
 const LANG = "ru";
 const DIR = "ltr";
 const iso = (s) => String(s);
@@ -2970,10 +3027,16 @@ function Widget() {
     () => typeof window !== "undefined" ? !window.matchMedia("(prefers-reduced-motion: reduce)").matches : true
   );
   const [mpOpen, setMpOpen] = useState(false);
+  const [mpTransport, setMpTransport] = useState("cloud");
   const [peerStatus, setPeerStatus] = useState("offline");
   const [peerRole, setPeerRole] = useState("none");
+  const [peerErrorText, setPeerErrorText] = useState("");
+  const [activeServerLabel, setActiveServerLabel] = useState("");
   const [roomCode, setRoomCode] = useState("");
   const [joinCodeInput, setJoinCodeInput] = useState("");
+  const [directLocalSignal, setDirectLocalSignal] = useState("");
+  const [directRemoteSignal, setDirectRemoteSignal] = useState("");
+  const [directStep, setDirectStep] = useState("idle");
   const [remoteHeroId, setRemoteHeroId] = useState("chicken");
   const [remoteHp, setRemoteHp] = useState(125);
   const [remoteMaxHp, setRemoteMaxHp] = useState(125);
@@ -2981,6 +3044,9 @@ function Widget() {
   const [htmlDownloadStatus, setHtmlDownloadStatus] = useState("idle");
   const peerInstanceRef = useRef(null);
   const peerConnRef = useRef(null);
+  const rawRtcPcRef = useRef(null);
+  const rawRtcDcRef = useRef(null);
+  const serverIndexRef = useRef(0);
   const peerRoleRef = useRef("none");
   peerRoleRef.current = peerRole;
   const peerStatusRef = useRef("offline");
@@ -3161,6 +3227,14 @@ function Widget() {
     if (conn && conn.open) {
       try {
         conn.send(pkt);
+        return;
+      } catch {
+      }
+    }
+    const dc = rawRtcDcRef.current;
+    if (dc && dc.readyState === "open") {
+      try {
+        dc.send(JSON.stringify(pkt));
       } catch {
       }
     }
@@ -3908,67 +3982,82 @@ function Widget() {
     },
     [spawnFloatingText, spawnHitParticles]
   );
+  const handleIncomingNetPacket = useCallback(
+    (raw, role) => {
+      let msg = raw;
+      if (typeof raw === "string") {
+        try {
+          msg = JSON.parse(raw);
+        } catch {
+          return;
+        }
+      }
+      if (!msg || typeof msg !== "object") return;
+      const gs = gameStateRef.current;
+      if (msg.type === "hero" && msg.heroId) {
+        swapRemotePlayerHero(msg.heroId);
+      } else if (msg.type === "start") {
+        const myCfg = selectedHeroRef.current;
+        resetMatch(myCfg);
+        if (role === "guest") {
+          gs.peterPos.set(2.6, 0, -2.6);
+          gs.peterRotY = -Math.PI / 4;
+          gs.enemyPos.set(-2.6, 0, 2.6);
+          gs.enemyRotY = 3 * Math.PI / 4;
+          cameraStateRef.current.targetFocus.copy(gs.peterPos);
+          cameraStateRef.current.currentFocus.copy(gs.peterPos);
+        }
+        swapRemotePlayerHero(remoteHeroIdRef.current);
+        setGameScreen("arena");
+      } else if (msg.type === "state") {
+        if (typeof msg.x === "number" && typeof msg.z === "number") {
+          gs.enemyPos.set(msg.x, 0, msg.z);
+        }
+        if (typeof msg.rotY === "number") {
+          gs.enemyRotY = msg.rotY;
+        }
+        if (typeof msg.hp === "number") {
+          gs.enemyHp = msg.hp;
+          setRemoteHp(msg.hp);
+        }
+        if (typeof msg.maxHp === "number") {
+          setRemoteMaxHp(msg.maxHp);
+        }
+        if (msg.heroId && msg.heroId !== remoteHeroIdRef.current) {
+          swapRemotePlayerHero(msg.heroId);
+        }
+      } else if (msg.type === "skill" && msg.skillKey) {
+        triggerRemoteSkillEffect(msg.skillKey);
+      }
+    },
+    [swapRemotePlayerHero, triggerRemoteSkillEffect]
+  );
   const attachPeerConnection = useCallback(
     (conn, role) => {
       peerConnRef.current = conn;
       conn.on("open", () => {
         setPeerStatus("connected");
         setPeerRole(role);
+        setPeerErrorText("");
         conn.send({
           type: "hero",
           heroId: selectedHeroRef.current.id
         });
       });
       conn.on("data", (raw) => {
-        const msg = raw;
-        if (!msg || typeof msg !== "object") return;
-        const gs = gameStateRef.current;
-        if (msg.type === "hero" && msg.heroId) {
-          swapRemotePlayerHero(msg.heroId);
-        } else if (msg.type === "start") {
-          const myCfg = selectedHeroRef.current;
-          resetMatch(myCfg);
-          if (role === "guest") {
-            gs.peterPos.set(2.6, 0, -2.6);
-            gs.peterRotY = -Math.PI / 4;
-            gs.enemyPos.set(-2.6, 0, 2.6);
-            gs.enemyRotY = 3 * Math.PI / 4;
-            cameraStateRef.current.targetFocus.copy(gs.peterPos);
-            cameraStateRef.current.currentFocus.copy(gs.peterPos);
-          }
-          swapRemotePlayerHero(remoteHeroIdRef.current);
-          setGameScreen("arena");
-        } else if (msg.type === "state") {
-          if (typeof msg.x === "number" && typeof msg.z === "number") {
-            gs.enemyPos.set(msg.x, 0, msg.z);
-          }
-          if (typeof msg.rotY === "number") {
-            gs.enemyRotY = msg.rotY;
-          }
-          if (typeof msg.hp === "number") {
-            gs.enemyHp = msg.hp;
-            setRemoteHp(msg.hp);
-          }
-          if (typeof msg.maxHp === "number") {
-            setRemoteMaxHp(msg.maxHp);
-          }
-          if (msg.heroId && msg.heroId !== remoteHeroIdRef.current) {
-            swapRemotePlayerHero(msg.heroId);
-          }
-        } else if (msg.type === "skill" && msg.skillKey) {
-          triggerRemoteSkillEffect(msg.skillKey);
-        }
+        handleIncomingNetPacket(raw, role);
       });
       conn.on("close", () => {
         setPeerStatus("offline");
         setPeerRole("none");
         peerConnRef.current = null;
       });
-      conn.on("error", () => {
+      conn.on("error", (err) => {
         setPeerStatus("error");
+        setPeerErrorText(formatPeerErrorReason(err));
       });
     },
-    [swapRemotePlayerHero, triggerRemoteSkillEffect]
+    [handleIncomingNetPacket]
   );
   const disconnectPeer = useCallback(() => {
     try {
@@ -3979,21 +4068,116 @@ function Widget() {
       peerInstanceRef.current?.destroy();
     } catch {
     }
+    try {
+      rawRtcDcRef.current?.close();
+    } catch {
+    }
+    try {
+      rawRtcPcRef.current?.close();
+    } catch {
+    }
     peerConnRef.current = null;
     peerInstanceRef.current = null;
+    rawRtcDcRef.current = null;
+    rawRtcPcRef.current = null;
     setPeerStatus("offline");
     setPeerRole("none");
     setRoomCode("");
+    setPeerErrorText("");
+    setActiveServerLabel("");
+    setDirectLocalSignal("");
+    setDirectRemoteSignal("");
+    setDirectStep("idle");
   }, []);
-  const createPeerRoom = useCallback(() => {
-    const PeerCtor = window.Peer;
-    if (!PeerCtor) {
-      setPeerStatus("error");
-      return;
+  const ensurePeerJsLoaded = useCallback(async () => {
+    if (window.Peer) return window.Peer;
+    const cdnUrls = [
+      "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",
+      "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"
+    ];
+    for (const url of cdnUrls) {
+      try {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = url;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error("CDN blocked"));
+          document.head.appendChild(s);
+        });
+        if (window.Peer) return window.Peer;
+      } catch {
+      }
     }
+    return null;
+  }, []);
+  const createPeerRoomWithServer = useCallback(
+    async (shortCode, serverIdx) => {
+      const PeerCtor = await ensurePeerJsLoaded();
+      if (!PeerCtor) {
+        setPeerStatus("error");
+        setPeerErrorText(
+          "Библиотека PeerJS заблокирована сетью или расширением. Переключитесь на «Прямой P2P без сервера» ниже!"
+        );
+        return;
+      }
+      if (serverIdx >= PEER_SIGNAL_SERVERS.length) {
+        setPeerStatus("error");
+        setPeerErrorText(
+          "Все облачные сигнальные серверы PeerJS недоступны. Используйте «Прямой P2P без сервера» ниже."
+        );
+        return;
+      }
+      const srv = PEER_SIGNAL_SERVERS[serverIdx];
+      serverIndexRef.current = serverIdx;
+      setActiveServerLabel(srv.label);
+      setPeerStatus("creating");
+      setPeerRole("host");
+      setPeerErrorText("");
+      try {
+        peerInstanceRef.current?.destroy();
+      } catch {
+      }
+      let opened = false;
+      const peer = new PeerCtor(`quahog-moba-${shortCode}`, srv.options);
+      peerInstanceRef.current = peer;
+      const failoverTimer = window.setTimeout(() => {
+        if (!opened && peerInstanceRef.current === peer) {
+          try {
+            peer.destroy();
+          } catch {
+          }
+          createPeerRoomWithServer(shortCode, serverIdx + 1);
+        }
+      }, 4500);
+      peer.on("open", () => {
+        opened = true;
+        window.clearTimeout(failoverTimer);
+        setPeerStatus("waiting");
+        setPeerErrorText("");
+      });
+      peer.on("connection", (conn) => {
+        attachPeerConnection(conn, "host");
+      });
+      peer.on("error", (err) => {
+        window.clearTimeout(failoverTimer);
+        const errType = String(err?.type || "");
+        if (!opened && (errType === "network" || errType === "server-error" || errType === "socket-error")) {
+          try {
+            peer.destroy();
+          } catch {
+          }
+          createPeerRoomWithServer(shortCode, serverIdx + 1);
+          return;
+        }
+        setPeerStatus("error");
+        setPeerErrorText(formatPeerErrorReason(err));
+      });
+    },
+    [attachPeerConnection, ensurePeerJsLoaded]
+  );
+  const createPeerRoom = useCallback(() => {
     disconnectPeer();
-    setPeerStatus("creating");
-    setPeerRole("host");
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let shortCode = "";
     for (let i = 0; i < 5; i++) {
@@ -4001,18 +4185,8 @@ function Widget() {
     }
     setRoomCode(shortCode);
     setCopiedCode(false);
-    const peer = new PeerCtor(`quahog-moba-${shortCode}`);
-    peerInstanceRef.current = peer;
-    peer.on("open", () => {
-      setPeerStatus("waiting");
-    });
-    peer.on("connection", (conn) => {
-      attachPeerConnection(conn, "host");
-    });
-    peer.on("error", () => {
-      setPeerStatus("error");
-    });
-  }, [attachPeerConnection, disconnectPeer]);
+    createPeerRoomWithServer(shortCode, 0);
+  }, [createPeerRoomWithServer, disconnectPeer]);
   const copyRoomCodeToClipboard = useCallback(() => {
     if (!roomCode) return;
     navigator.clipboard?.writeText(roomCode).catch(() => {
@@ -4020,6 +4194,131 @@ function Widget() {
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 2200);
   }, [roomCode]);
+  const copyTextValue = useCallback((txt) => {
+    if (!txt) return;
+    navigator.clipboard?.writeText(txt).catch(() => {
+    });
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2200);
+  }, []);
+  const setupDirectDataChannel = useCallback(
+    (dc, role) => {
+      rawRtcDcRef.current = dc;
+      dc.onopen = () => {
+        setPeerStatus("connected");
+        setPeerRole(role);
+        setPeerErrorText("");
+        dc.send(
+          JSON.stringify({
+            type: "hero",
+            heroId: selectedHeroRef.current.id
+          })
+        );
+      };
+      dc.onmessage = (ev) => {
+        handleIncomingNetPacket(ev.data, role);
+      };
+      dc.onclose = () => {
+        setPeerStatus("offline");
+        setPeerRole("none");
+      };
+      dc.onerror = () => {
+        setPeerStatus("error");
+        setPeerErrorText("Сбой прямого WebRTC-канала.");
+      };
+    },
+    [handleIncomingNetPacket]
+  );
+  const startDirectHostOffer = useCallback(async () => {
+    disconnectPeer();
+    setMpTransport("direct");
+    setPeerStatus("creating");
+    setPeerRole("host");
+    setDirectStep("host_offer");
+    try {
+      const pc = new RTCPeerConnection({ iceServers: WEBRTC_ICE_SERVERS });
+      rawRtcPcRef.current = pc;
+      const dc = pc.createDataChannel("quahog-p2p", { ordered: true });
+      setupDirectDataChannel(dc, "host");
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      await new Promise((resolve) => {
+        if (pc.iceGatheringState === "complete") {
+          resolve();
+          return;
+        }
+        const t = window.setTimeout(() => resolve(), 2500);
+        pc.onicegatheringstatechange = () => {
+          if (pc.iceGatheringState === "complete") {
+            window.clearTimeout(t);
+            resolve();
+          }
+        };
+      });
+      const payload = btoa(
+        unescape(encodeURIComponent(JSON.stringify(pc.localDescription)))
+      );
+      setDirectLocalSignal(payload);
+      setPeerStatus("waiting");
+    } catch (e) {
+      setPeerStatus("error");
+      setPeerErrorText(`Не удалось создать прямой код приглашения: ${e?.message || "WebRTC"}`);
+    }
+  }, [disconnectPeer, setupDirectDataChannel]);
+  const acceptDirectGuestOffer = useCallback(async () => {
+    const raw = directRemoteSignal.trim();
+    if (!raw) return;
+    disconnectPeer();
+    setMpTransport("direct");
+    setPeerStatus("connecting");
+    setPeerRole("guest");
+    setDirectStep("guest_answer");
+    try {
+      const desc = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      const pc = new RTCPeerConnection({ iceServers: WEBRTC_ICE_SERVERS });
+      rawRtcPcRef.current = pc;
+      pc.ondatachannel = (ev) => {
+        setupDirectDataChannel(ev.channel, "guest");
+      };
+      await pc.setRemoteDescription(new RTCSessionDescription(desc));
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      await new Promise((resolve) => {
+        if (pc.iceGatheringState === "complete") {
+          resolve();
+          return;
+        }
+        const t = window.setTimeout(() => resolve(), 2500);
+        pc.onicegatheringstatechange = () => {
+          if (pc.iceGatheringState === "complete") {
+            window.clearTimeout(t);
+            resolve();
+          }
+        };
+      });
+      const payload = btoa(
+        unescape(encodeURIComponent(JSON.stringify(pc.localDescription)))
+      );
+      setDirectLocalSignal(payload);
+      setPeerStatus("waiting");
+    } catch {
+      setPeerStatus("error");
+      setPeerErrorText("Неверный код приглашения от хоста. Скопируйте весь код целиком.");
+    }
+  }, [directRemoteSignal, disconnectPeer, setupDirectDataChannel]);
+  const finishDirectHostAnswer = useCallback(async () => {
+    const raw = directRemoteSignal.trim();
+    const pc = rawRtcPcRef.current;
+    if (!raw || !pc) return;
+    try {
+      const desc = JSON.parse(decodeURIComponent(escape(atob(raw))));
+      await pc.setRemoteDescription(new RTCSessionDescription(desc));
+      setPeerStatus("connecting");
+    } catch {
+      setPeerStatus("error");
+      setPeerErrorText("Неверный ответный код от друга. Убедитесь, что вставили полный код ответа.");
+    }
+  }, [directRemoteSignal]);
   const handleDownloadHtml = useCallback(() => {
     if (typeof document === "undefined") return;
     const clone = document.documentElement.cloneNode(true);
@@ -4088,28 +4387,78 @@ function Widget() {
       });
     }
   }, []);
+  const joinPeerRoomWithServer = useCallback(
+    async (cleanCode, serverIdx) => {
+      const PeerCtor = await ensurePeerJsLoaded();
+      if (!PeerCtor) {
+        setPeerStatus("error");
+        setPeerErrorText(
+          "Библиотека PeerJS заблокирована сетью. Используйте «Прямой P2P без сервера» ниже!"
+        );
+        return;
+      }
+      if (serverIdx >= PEER_SIGNAL_SERVERS.length) {
+        setPeerStatus("error");
+        setPeerErrorText(
+          "Не удалось подключиться ни к одному серверу PeerJS. Используйте «Прямой P2P без сервера»!"
+        );
+        return;
+      }
+      const srv = PEER_SIGNAL_SERVERS[serverIdx];
+      serverIndexRef.current = serverIdx;
+      setActiveServerLabel(srv.label);
+      setPeerStatus("connecting");
+      setPeerRole("guest");
+      setPeerErrorText("");
+      try {
+        peerInstanceRef.current?.destroy();
+      } catch {
+      }
+      let opened = false;
+      const peer = new PeerCtor(srv.options);
+      peerInstanceRef.current = peer;
+      const failoverTimer = window.setTimeout(() => {
+        if (!opened && peerInstanceRef.current === peer) {
+          try {
+            peer.destroy();
+          } catch {
+          }
+          joinPeerRoomWithServer(cleanCode, serverIdx + 1);
+        }
+      }, 4500);
+      peer.on("open", () => {
+        opened = true;
+        window.clearTimeout(failoverTimer);
+        const conn = peer.connect(`quahog-moba-${cleanCode}`, {
+          reliable: true,
+          serialization: "json"
+        });
+        attachPeerConnection(conn, "guest");
+      });
+      peer.on("error", (err) => {
+        window.clearTimeout(failoverTimer);
+        const errType = String(err?.type || "");
+        if (!opened && (errType === "network" || errType === "server-error" || errType === "socket-error")) {
+          try {
+            peer.destroy();
+          } catch {
+          }
+          joinPeerRoomWithServer(cleanCode, serverIdx + 1);
+          return;
+        }
+        setPeerStatus("error");
+        setPeerErrorText(formatPeerErrorReason(err));
+      });
+    },
+    [attachPeerConnection, ensurePeerJsLoaded]
+  );
   const joinPeerRoom = useCallback(() => {
     const cleanCode = joinCodeInput.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (cleanCode.length < 4) return;
-    const PeerCtor = window.Peer;
-    if (!PeerCtor) {
-      setPeerStatus("error");
-      return;
-    }
     disconnectPeer();
-    setPeerStatus("connecting");
-    setPeerRole("guest");
     setRoomCode(cleanCode);
-    const peer = new PeerCtor();
-    peerInstanceRef.current = peer;
-    peer.on("open", () => {
-      const conn = peer.connect(`quahog-moba-${cleanCode}`, { reliable: true });
-      attachPeerConnection(conn, "guest");
-    });
-    peer.on("error", () => {
-      setPeerStatus("error");
-    });
-  }, [joinCodeInput, attachPeerConnection, disconnectPeer]);
+    joinPeerRoomWithServer(cleanCode, 0);
+  }, [joinCodeInput, disconnectPeer, joinPeerRoomWithServer]);
   useEffect(() => {
     return () => {
       disconnectPeer();
@@ -5246,18 +5595,26 @@ function Widget() {
       renderer.render(scene, camera);
       if (now - lastUiSync > 50) {
         lastUiSync = now;
-        if (peerStatusRef.current === "connected" && peerConnRef.current?.open) {
-          try {
-            peerConnRef.current.send({
-              type: "state",
-              heroId: gs.heroId,
-              x: Number(gs.peterPos.x.toFixed(3)),
-              z: Number(gs.peterPos.z.toFixed(3)),
-              rotY: Number(gs.peterRotY.toFixed(3)),
-              hp: Math.round(gs.peterHp),
-              maxHp: gs.peterMaxHp
-            });
-          } catch {
+        if (peerStatusRef.current === "connected") {
+          const statePkt = {
+            type: "state",
+            heroId: gs.heroId,
+            x: Number(gs.peterPos.x.toFixed(3)),
+            z: Number(gs.peterPos.z.toFixed(3)),
+            rotY: Number(gs.peterRotY.toFixed(3)),
+            hp: Math.round(gs.peterHp),
+            maxHp: gs.peterMaxHp
+          };
+          if (peerConnRef.current?.open) {
+            try {
+              peerConnRef.current.send(statePkt);
+            } catch {
+            }
+          } else if (rawRtcDcRef.current?.readyState === "open") {
+            try {
+              rawRtcDcRef.current.send(JSON.stringify(statePkt));
+            } catch {
+            }
           }
         }
         setHeroHp(gs.peterHp);
@@ -5383,10 +5740,10 @@ function Widget() {
               ] })
             ] }),
             mpOpen && /* @__PURE__ */ jsxs("div", { className: "mt-2 rounded-xl bg-card/95 border border-primary/50 p-3 flex flex-col gap-2.5 shadow-lg", children: [
-              /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2", children: [
-                /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
+              /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
+                /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
                   /* @__PURE__ */ jsx("span", { className: "material-icons !text-base text-primary", children: "hub" }),
-                  /* @__PURE__ */ jsx("span", { className: "text-xs sm:text-sm font-bold text-foreground", children: "Сетевая игра 1 на 1 (PeerJS P2P)" }),
+                  /* @__PURE__ */ jsx("span", { className: "text-xs sm:text-sm font-bold text-foreground", children: "Сетевая игра 1 на 1 (P2P + Google STUN)" }),
                   /* @__PURE__ */ jsxs(
                     Badge,
                     {
@@ -5394,28 +5751,72 @@ function Widget() {
                       className: "text-[10px] px-1.5 py-0",
                       children: [
                         peerStatus === "offline" && "Офлайн",
-                        peerStatus === "creating" && "Создание...",
+                        peerStatus === "creating" && "Подбор сервера...",
                         peerStatus === "waiting" && "Ожидание друга",
                         peerStatus === "connecting" && "Подключение...",
                         peerStatus === "connected" && "Соперник подключён!",
                         peerStatus === "error" && "Ошибка сети"
                       ]
                     }
-                  )
+                  ),
+                  activeServerLabel && peerStatus !== "offline" && mpTransport === "cloud" && /* @__PURE__ */ jsxs("span", { className: "text-[10px] text-muted-foreground font-mono", children: [
+                    "[",
+                    activeServerLabel,
+                    "]"
+                  ] })
                 ] }),
-                /* @__PURE__ */ jsx(
+                /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5", children: [
+                  /* @__PURE__ */ jsxs(
+                    ToggleGroup,
+                    {
+                      type: "single",
+                      value: mpTransport,
+                      onValueChange: (v) => {
+                        if (v === "cloud" || v === "direct") {
+                          setMpTransport(v);
+                          setPeerErrorText("");
+                        }
+                      },
+                      className: "h-7",
+                      children: [
+                        /* @__PURE__ */ jsx(ToggleGroupItem, { value: "cloud", className: "h-7 px-2 text-[11px]", children: "По коду (PeerJS)" }),
+                        /* @__PURE__ */ jsx(ToggleGroupItem, { value: "direct", className: "h-7 px-2 text-[11px]", children: "Прямой P2P (без сервера)" })
+                      ]
+                    }
+                  ),
+                  /* @__PURE__ */ jsx(
+                    Button,
+                    {
+                      variant: "ghost",
+                      size: "icon",
+                      "aria-label": "Закрыть панель мультиплеера",
+                      onClick: () => setMpOpen(false),
+                      className: "h-7 w-7",
+                      children: /* @__PURE__ */ jsx("span", { className: "material-icons !text-base", children: "close" })
+                    }
+                  )
+                ] })
+              ] }),
+              peerErrorText && /* @__PURE__ */ jsxs("div", { className: "rounded-lg bg-destructive/15 border border-destructive/40 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] text-destructive", children: [
+                /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5", children: [
+                  /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm shrink-0", children: "error_outline" }),
+                  /* @__PURE__ */ jsx("span", { children: peerErrorText })
+                ] }),
+                mpTransport === "cloud" && /* @__PURE__ */ jsx(
                   Button,
                   {
-                    variant: "ghost",
-                    size: "icon",
-                    "aria-label": "Закрыть панель мультиплеера",
-                    onClick: () => setMpOpen(false),
-                    className: "h-7 w-7",
-                    children: /* @__PURE__ */ jsx("span", { className: "material-icons !text-base", children: "close" })
+                    variant: "outline",
+                    size: "sm",
+                    onClick: () => {
+                      setMpTransport("direct");
+                      setPeerErrorText("");
+                    },
+                    className: "h-6 px-2 text-[10px] shrink-0 border-destructive/50 text-foreground",
+                    children: "Прямой режим"
                   }
                 )
               ] }),
-              /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5", children: [
+              mpTransport === "cloud" ? /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5", children: [
                 /* @__PURE__ */ jsxs("div", { className: "rounded-lg bg-muted/70 border border-border p-2.5 flex flex-col justify-between gap-2", children: [
                   /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2", children: [
                     /* @__PURE__ */ jsx("span", { className: "text-xs font-semibold text-foreground", children: "1. Создать комнату (Хост)" }),
@@ -5436,7 +5837,11 @@ function Widget() {
                   ] }),
                   roomCode && peerRole === "host" ? /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 rounded-md bg-background border border-primary/50 px-2.5 py-1.5", children: [
                     /* @__PURE__ */ jsxs("div", { className: "flex flex-col", children: [
-                      /* @__PURE__ */ jsx("span", { className: "text-[10px] text-muted-foreground", children: "Код комнаты для друга:" }),
+                      /* @__PURE__ */ jsxs("span", { className: "text-[10px] text-muted-foreground", children: [
+                        "Код комнаты для друга (авто-сервер #",
+                        serverIndexRef.current + 1,
+                        "):"
+                      ] }),
                       /* @__PURE__ */ jsx("span", { className: "text-base font-mono font-extrabold tracking-widest text-primary select-all", children: roomCode })
                     ] }),
                     /* @__PURE__ */ jsxs(
@@ -5452,7 +5857,7 @@ function Widget() {
                         ]
                       }
                     )
-                  ] }) : /* @__PURE__ */ jsx("div", { className: "text-[11px] text-muted-foreground", children: "Нажмите «Создать комнату», чтобы получить 5-значный код для подключения второго игрока." })
+                  ] }) : /* @__PURE__ */ jsx("div", { className: "text-[11px] text-muted-foreground", children: "Автоматически перебирает 3 сигнальных сервера PeerJS + Google STUN." })
                 ] }),
                 /* @__PURE__ */ jsxs("div", { className: "rounded-lg bg-muted/70 border border-border p-2.5 flex flex-col justify-between gap-2", children: [
                   /* @__PURE__ */ jsx("span", { className: "text-xs font-semibold text-foreground", children: "2. Войти по коду комнаты (Гость)" }),
@@ -5499,7 +5904,94 @@ function Widget() {
                     HERO_ROSTER.find((h) => h.id === remoteHeroId)?.name || "Выбирает героя"
                   ] })
                 ] })
-              ] })
+              ] }) : (
+                /* Direct Serverless WebRTC SDP Exchange Fallback */
+                /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5", children: [
+                  /* @__PURE__ */ jsxs("div", { className: "rounded-lg bg-muted/70 border border-border p-2.5 flex flex-col gap-2", children: [
+                    /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2", children: [
+                      /* @__PURE__ */ jsx("span", { className: "text-xs font-semibold text-foreground", children: "Шаг 1: Сгенерировать / Копировать ваш ключ" }),
+                      /* @__PURE__ */ jsxs(
+                        Button,
+                        {
+                          variant: "default",
+                          size: "sm",
+                          onClick: startDirectHostOffer,
+                          className: "h-7 px-2.5 text-xs font-bold",
+                          children: [
+                            /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm me-1", children: "vpn_key" }),
+                            "Создать приглашение (Хост)"
+                          ]
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5", children: [
+                      /* @__PURE__ */ jsx(
+                        Input,
+                        {
+                          readOnly: true,
+                          value: directLocalSignal,
+                          placeholder: "Нажмите «Создать приглашение» (Хост) или вставьте ключ справа (Гость)",
+                          className: "h-8 text-[10px] font-mono bg-background"
+                        }
+                      ),
+                      /* @__PURE__ */ jsxs(
+                        Button,
+                        {
+                          variant: "secondary",
+                          size: "sm",
+                          disabled: !directLocalSignal,
+                          onClick: () => copyTextValue(directLocalSignal),
+                          className: "h-8 px-2.5 text-xs shrink-0",
+                          children: [
+                            /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm me-1", children: copiedCode ? "check" : "content_copy" }),
+                            "Копия"
+                          ]
+                        }
+                      )
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsxs("div", { className: "rounded-lg bg-muted/70 border border-border p-2.5 flex flex-col gap-2", children: [
+                    /* @__PURE__ */ jsx("span", { className: "text-xs font-semibold text-foreground", children: "Шаг 2: Вставить ключ от друга (работает без внешних серверов)" }),
+                    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5", children: [
+                      /* @__PURE__ */ jsx(
+                        Input,
+                        {
+                          value: directRemoteSignal,
+                          onChange: (e) => setDirectRemoteSignal(e.target.value),
+                          placeholder: "Вставьте ключ приглашения или ответа сюда...",
+                          className: "h-8 text-[10px] font-mono bg-background"
+                        }
+                      ),
+                      directStep === "host_offer" ? /* @__PURE__ */ jsx(
+                        Button,
+                        {
+                          variant: "default",
+                          size: "sm",
+                          disabled: !directRemoteSignal.trim(),
+                          onClick: finishDirectHostAnswer,
+                          className: "h-8 px-2.5 text-xs font-bold shrink-0",
+                          children: "Соединить"
+                        }
+                      ) : /* @__PURE__ */ jsx(
+                        Button,
+                        {
+                          variant: "default",
+                          size: "sm",
+                          disabled: !directRemoteSignal.trim(),
+                          onClick: acceptDirectGuestOffer,
+                          className: "h-8 px-2.5 text-xs font-bold shrink-0",
+                          children: "Создать ответ"
+                        }
+                      )
+                    ] }),
+                    peerStatus === "connected" && /* @__PURE__ */ jsxs("div", { className: "text-[11px] font-medium text-emerald-500 flex items-center gap-1", children: [
+                      /* @__PURE__ */ jsx("span", { className: "material-icons !text-xs", children: "check_circle" }),
+                      "Прямой канал P2P активен! Соперник: ",
+                      HERO_ROSTER.find((h) => h.id === remoteHeroId)?.name
+                    ] })
+                  ] })
+                ] })
+              )
             ] }),
             /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-12 gap-3 my-auto py-2 items-center", children: [
               /* @__PURE__ */ jsx("div", { className: "sm:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-1.5", children: HERO_ROSTER.map((hero) => {
@@ -7284,6 +7776,26 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     }
   }
 
+  .border-destructive\/40 {
+    border-color: #da252c66;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-destructive\/40 {
+      border-color: color-mix(in oklab, var(--color-destructive) 40%, transparent);
+    }
+  }
+
+  .border-destructive\/50 {
+    border-color: #da252c80;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-destructive\/50 {
+      border-color: color-mix(in oklab, var(--color-destructive) 50%, transparent);
+    }
+  }
+
   .border-emerald-500 {
     border-color: var(--color-emerald-500);
   }
@@ -7402,6 +7914,16 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
   .bg-destructive {
     background-color: var(--color-destructive);
+  }
+
+  .bg-destructive\/15 {
+    background-color: #da252c26;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-destructive\/15 {
+      background-color: color-mix(in oklab, var(--color-destructive) 15%, transparent);
+    }
   }
 
   .bg-emerald-500 {
@@ -8784,4 +9306,4 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   initial-value: "";
 }
 
-</style><link href="https://www.gstatic.com/_/mss/search-next/_/ss/k=search-next.ss.oqvXibm7ULA.L.B1.O/am=AC4A-AAMMTAYAQ/d=1/ed=1/dg=2/rs=AE5fCmQ7LdlqdQSKQnaeCM13bGDwTtmAjQ/ee=/m=capy_widget_colors_live" rel="stylesheet"></head><body class=""><div id="root"><div dir="ltr" lang="ru" class="w-full bg-card text-foreground flex flex-col select-none overflow-hidden font-sans"><div class="relative w-full aspect-video overflow-hidden border-b border-border"><canvas role="img" aria-label="Изометрическая 3D-карта Куахога в стиле Dota 2" class="block w-full h-full touch-none cursor-crosshair" data-engine="three.js r161" width="716" height="402"></canvas><div class="absolute inset-0 z-20 bg-background/88 backdrop-blur-md flex flex-col justify-between p-3.5 sm:p-5 overflow-y-auto"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5"><div class="flex items-center gap-2"><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-primary text-primary-foreground"><span class="truncate">QUAHOG ARENA 3D</span></div><span class="text-sm sm:text-base font-bold text-foreground truncate">Выбор героя</span></div><div class="flex items-center gap-2 flex-wrap"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] border text-foreground active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold shadow-sm border-border bg-card/90 hover:bg-muted"><span class="material-icons !text-base me-1.5">download</span>Скачать HTML</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-secondary hover:bg-secondary-hover active:bg-secondary-hover/90 text-foreground h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold shadow-sm border border-primary/40"><span class="material-icons !text-base me-1.5">wifi_tethering</span>Онлайн-мультиплеер</button></div></div><div class="grid grid-cols-1 sm:grid-cols-12 gap-3 my-auto py-2 items-center"><div class="sm:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-1.5"><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:opacity-90 px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-primary/15 hover:bg-primary/20 border-primary text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(34, 197, 94);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Питер Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">115 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(239, 68, 68);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Стьюи Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">90 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(56, 189, 248);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Брайан Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">95 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(245, 158, 11);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гленн Куагмайр</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">100 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(59, 130, 246);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Джо Суонсон</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">130 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(250, 204, 21);"></span><span class="text-[10px] text-muted-foreground truncate">Куахог</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гигантский Цыплёнок</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">125 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(168, 85, 247);"></span><span class="text-[10px] text-muted-foreground truncate">Спецгость</span></div><div class="text-xs font-bold truncate leading-tight w-full">Владимир Путин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">135 HP</div></button></div><div class="sm:col-span-5 rounded-xl bg-card/95 border border-border p-2.5 flex flex-col gap-2"><div class="relative h-28 sm:h-32 w-full rounded-lg bg-muted/60 overflow-hidden border border-border/60"><canvas class="w-full h-full block" data-engine="three.js r161" width="240" height="138"></canvas><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-muted text-foreground absolute top-1.5 start-1.5"><span class="truncate">Силач Спунер-стрит</span></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1"><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">Q</span><span class="material-icons !text-xs text-foreground">sports_mma</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Хук</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Мощный удар (18 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">W</span><span class="material-icons !text-xs text-foreground">sports_bar</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пиво</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Щит + лечение (+15 HP)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">E</span><span class="material-icons !text-xs text-foreground">bolt</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пузо</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Волна животом (30 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">R</span><span class="material-icons !text-xs text-foreground">cyclone</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Bird Word</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Вихрь по области (50 ур.)</span></div></div></div></div><div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border"><div class="text-xs text-muted-foreground truncate">Выбран: <strong class="text-foreground">Питер Гриффин</strong> (115 HP)</div><div class="flex items-center gap-2"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold"><span class="material-icons !text-base me-1">wifi_tethering</span>Код комнаты</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-primary text-primary-foreground border border-transparent hover:bg-primary-hover active:opacity-90 h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold"><span class="material-icons !text-base me-1.5">play_arrow</span>В БОЙ НА АРЕНУ</button></div></div></div></div><div class="grid grid-cols-4 gap-x-3 border-b border-border px-5 py-3 shrink-0"><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Питер Гриффин</span><span class="text-sm font-medium text-foreground tabular-nums">115</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(0%);"></div></div></div><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Мана</span><span class="text-sm font-medium text-foreground tabular-nums">100</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(0%);"></div></div></div><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Босс (Тьма)</span><span class="text-sm font-medium text-foreground tabular-nums">110</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(0%);"></div></div></div><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Фраги / Золото</span><span class="text-sm font-medium text-foreground tabular-nums">0 / 0g</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(-100%);"></div></div></div></div><div class="p-5 flex flex-col gap-3.5"><div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 items-end"><div class="gc-toggle-group-container flex flex-col gap-1.5 w-full"><span class="gc-field-label text-sm font-medium text-muted-foreground">Сектор камеры (стрелки / ПКМ — обзор)</span><div class="gc-select-root relative inline-block w-full rounded-lg bg-muted border border-border h-9 transition-colors hover:bg-secondary-hover has-[:disabled]:hover:bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-card forced-colors:has-[:focus-visible]:outline-2 forced-colors:has-[:focus-visible]:outline-[Highlight] forced-colors:has-[:focus-visible]:outline-offset-2"><select aria-label="Сектор камеры (стрелки / ПКМ — обзор)" class="w-full h-12 -my-1.5 appearance-none bg-transparent ps-3 pe-9 text-sm font-medium text-foreground rounded-lg focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"><option value="overview" class="bg-card text-foreground">Герой</option><option value="top" class="bg-card text-foreground">Топ</option><option value="mid" class="bg-card text-foreground">Мид</option><option value="bot" class="bg-card text-foreground">Бот</option></select><svg class="h-4 w-4 shrink-0 text-muted-foreground pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="flex items-center gap-2"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 flex-1"><span class="material-icons !text-base me-1">zoom_in</span>Приблизить</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 flex-1"><span class="material-icons !text-base me-1">zoom_out</span>Вся карта</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-secondary hover:bg-secondary-hover active:bg-secondary-hover/90 text-foreground border border-border/30 h-8 px-3 text-xs rounded-full after:-inset-y-2"><span class="material-icons !text-base">refresh</span></button></div></div></div></div></div></body></html>
+</style><link href="https://www.gstatic.com/_/mss/search-next/_/ss/k=search-next.ss.oqvXibm7ULA.L.B1.O/am=AC4A-AAMMTAYAQ/d=1/ed=1/dg=2/rs=AE5fCmQ7LdlqdQSKQnaeCM13bGDwTtmAjQ/ee=/m=capy_widget_colors_live" rel="stylesheet"></head><body class=""><div id="root"><div dir="ltr" lang="ru" class="w-full bg-card text-foreground flex flex-col select-none overflow-hidden font-sans"><div class="relative w-full aspect-video overflow-hidden border-b border-border"><div class="absolute inset-0 z-20 bg-background/88 backdrop-blur-md flex flex-col justify-between p-3.5 sm:p-5 overflow-y-auto"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5"><div class="flex items-center gap-2"><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-primary text-primary-foreground"><span class="truncate">QUAHOG ARENA 3D</span></div><span class="text-sm sm:text-base font-bold text-foreground truncate">Выбор героя</span></div><div class="flex items-center gap-2 flex-wrap"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] border text-foreground active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold shadow-sm border-border bg-card/90 hover:bg-muted"><span class="material-icons !text-base me-1.5">download</span>Скачать HTML</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-primary text-primary-foreground hover:bg-primary-hover active:opacity-90 h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold shadow-sm border border-primary/40"><span class="material-icons !text-base me-1.5">wifi_tethering</span>Онлайн-мультиплеер</button></div></div><div class="grid grid-cols-1 sm:grid-cols-12 gap-3 my-auto py-2 items-center"><div class="sm:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-1.5"><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:opacity-90 px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-primary/15 hover:bg-primary/20 border-primary text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(34, 197, 94);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Питер Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">115 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(239, 68, 68);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Стьюи Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">90 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(56, 189, 248);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Брайан Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">95 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(245, 158, 11);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гленн Куагмайр</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">100 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(59, 130, 246);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Джо Суонсон</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">130 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(250, 204, 21);"></span><span class="text-[10px] text-muted-foreground truncate">Куахог</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гигантский Цыплёнок</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">125 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(168, 85, 247);"></span><span class="text-[10px] text-muted-foreground truncate">Спецгость</span></div><div class="text-xs font-bold truncate leading-tight w-full">Владимир Путин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">135 HP</div></button></div><div class="sm:col-span-5 rounded-xl bg-card/95 border border-border p-2.5 flex flex-col gap-2"><div class="relative h-28 sm:h-32 w-full rounded-lg bg-muted/60 overflow-hidden border border-border/60"><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-muted text-foreground absolute top-1.5 start-1.5"><span class="truncate">Силач Спунер-стрит</span></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1"><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">Q</span><span class="material-icons !text-xs text-foreground">sports_mma</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Хук</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Мощный удар (18 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">W</span><span class="material-icons !text-xs text-foreground">sports_bar</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пиво</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Щит + лечение (+15 HP)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">E</span><span class="material-icons !text-xs text-foreground">bolt</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пузо</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Волна животом (30 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">R</span><span class="material-icons !text-xs text-foreground">cyclone</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Bird Word</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Вихрь по области (50 ур.)</span></div></div></div></div><div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border"><div class="text-xs text-muted-foreground truncate">Выбран: <strong class="text-foreground">Питер Гриффин</strong> (115 HP)</div><div class="flex items-center gap-2"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold"><span class="material-icons !text-base me-1">wifi_tethering</span>Код комнаты</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-primary text-primary-foreground border border-transparent hover:bg-primary-hover active:opacity-90 h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold"><span class="material-icons !text-base me-1.5">play_arrow</span>В БОЙ НА АРЕНУ</button></div></div></div></div><div class="grid grid-cols-4 gap-x-3 border-b border-border px-5 py-3 shrink-0"><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Питер Гриффин</span><span class="text-sm font-medium text-foreground tabular-nums">115</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(0%);"></div></div></div><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Мана</span><span class="text-sm font-medium text-foreground tabular-nums">100</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(0%);"></div></div></div><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Босс (Тьма)</span><span class="text-sm font-medium text-foreground tabular-nums">110</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(0%);"></div></div></div><div class="flex flex-col gap-1 min-w-0"><div class="flex items-center justify-between gap-1"><span class="text-xs font-medium text-muted-foreground truncate">Фраги / Золото</span><span class="text-sm font-medium text-foreground tabular-nums">0 / 0g</span></div><div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" class="gc-progress relative h-2 w-full overflow-hidden rounded-full bg-accent forced-colors:bg-[Canvas] forced-colors:border forced-colors:border-[CanvasText]"><div data-state="indeterminate" data-max="100" class="gc-progress-indicator h-full w-full flex-1 bg-primary forced-colors:bg-[Highlight] transition-all duration-150 ease-out" style="transform: translateX(-100%);"></div></div></div></div><div class="p-5 flex flex-col gap-3.5"><div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5 items-end"><div class="gc-toggle-group-container flex flex-col gap-1.5 w-full"><span class="gc-field-label text-sm font-medium text-muted-foreground">Сектор камеры (стрелки / ПКМ — обзор)</span><div class="gc-select-root relative inline-block w-full rounded-lg bg-muted border border-border h-9 transition-colors hover:bg-secondary-hover has-[:disabled]:hover:bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-card forced-colors:has-[:focus-visible]:outline-2 forced-colors:has-[:focus-visible]:outline-[Highlight] forced-colors:has-[:focus-visible]:outline-offset-2"><select aria-label="Сектор камеры (стрелки / ПКМ — обзор)" class="w-full h-12 -my-1.5 appearance-none bg-transparent ps-3 pe-9 text-sm font-medium text-foreground rounded-lg focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"><option value="overview" class="bg-card text-foreground">Герой</option><option value="top" class="bg-card text-foreground">Топ</option><option value="mid" class="bg-card text-foreground">Мид</option><option value="bot" class="bg-card text-foreground">Бот</option></select><svg class="h-4 w-4 shrink-0 text-muted-foreground pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="flex items-center gap-2"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 flex-1"><span class="material-icons !text-base me-1">zoom_in</span>Приблизить</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 flex-1"><span class="material-icons !text-base me-1">zoom_out</span>Вся карта</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-secondary hover:bg-secondary-hover active:bg-secondary-hover/90 text-foreground border border-border/30 h-8 px-3 text-xs rounded-full after:-inset-y-2"><span class="material-icons !text-base">refresh</span></button></div></div></div></div></div></body></html>
