@@ -11,7 +11,7 @@ function z(a){var b={tagName:a.tagName.toUpperCase(),attributes:{}},c=["role","j
 window.addEventListener("request_window_open",a=>{var b=a.detail;r.then(c=>{c.sendMessage("REQUEST_WINDOW_OPEN",{url:b.url,target:b.target,features:b.features})})});window.sandboxConsoleLog=(a,b)=>{r.then(c=>{c.sendMessage("CONSOLE_LOG",{logLevel:a,message:b})})};if(document.querySelector('meta[name="enable-onep-api"]')?.getAttribute("content")==="true"){let a=!1;window.claimPortReady=()=>{if(a)return null;a=!0;return u}}window.logError=x;}).call(this);</script><script>(function(){window.open=(a,b,d)=>{var c;a&&(c=a instanceof URL?a.toString():String(a));window.dispatchEvent(new CustomEvent("request_window_open",{detail:{url:c,target:b,features:d}}));return null};var e,f,g;function h(a){a.button===0&&((e=a=(a.target instanceof Element?a.target:null)?.closest("a")??void 0)?(a=a.getBoundingClientRect(),f=a.left,g=a.top):g=f=void 0)}function k(){g=f=e=void 0}window.addEventListener("pointerdown",h,!0);window.addEventListener("mousedown",h,!0);
 window.addEventListener("pointercancel",k,!0);
 window.addEventListener("click",a=>{var b=(a.target instanceof Element?a.target:null)?.closest("a"),d=b?.getBoundingClientRect();d=a.detail>0&&b!=null&&e===b&&d!==void 0&&f!==void 0&&g!==void 0&&(Math.abs(d.left-f)>5||Math.abs(d.top-g)>5);k();if(b&&b.hasAttribute("href")){b=b.getAttribute("href")??"";var c=b.trim();c.startsWith("#")||(c=c.replace(/[\u0000-\u0020]+/g,""),c===""||/^javascript:/i.test(c)?a.preventDefault():d||a.defaultPrevented?(a.preventDefault(),a.stopPropagation()):(a.preventDefault(),
-a.stopPropagation(),window.dispatchEvent(new CustomEvent("request_window_open",{detail:{url:b,target:"_blank"}}))))}},!0);}).call(this);</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer=""></script><title>Quahog Arena 3D — Dota 2 MOBA</title><script type="module" crossorigin="">
+a.stopPropagation(),window.dispatchEvent(new CustomEvent("request_window_open",{detail:{url:b,target:"_blank"}}))))}},!0);}).call(this);</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><title>Generated Interactive Widget</title><script type="module" crossorigin="">
 import { jsx, jsxs, Fragment } from 'https://widgetlibs.static.usercontent.goog/react/jsx-runtime-Dc9ViRTo.js';
 import * as React from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
 import React__default, { useRef, useState, useCallback, useEffect } from 'https://widgetlibs.static.usercontent.goog/react-Dd1pKoqe.js';
@@ -1437,10 +1437,10 @@ const HERO_ROSTER = [
     speed: 4.1,
     scale: 1,
     skills: {
-      q: { key: "Q", name: "Хук", icon: "sports_mma", cost: 12, cd: 1, desc: "Мощный удар (18 ур.)" },
-      w: { key: "W", name: "Пиво", icon: "sports_bar", cost: 18, cd: 3.5, desc: "Щит + лечение (+15 HP)" },
-      e: { key: "E", name: "Пузо", icon: "bolt", cost: 24, cd: 3, desc: "Волна животом (30 ур.)" },
-      r: { key: "R", name: "Bird Word", icon: "cyclone", cost: 40, cd: 7, desc: "Вихрь по области (50 ур.)" }
+      q: { key: "Q", name: "Хук", icon: "sports_mma", cost: 12, cd: 1, desc: "Мощный удар (20 ур.)" },
+      w: { key: "W", name: "Пиво", icon: "sports_bar", cost: 18, cd: 3.5, desc: "Лечение +18 HP и кружка" },
+      e: { key: "E", name: "Пузо", icon: "bolt", cost: 24, cd: 3, desc: "Волна животом (32 ур.)" },
+      r: { key: "R", name: "Bird Word", icon: "cyclone", cost: 40, cd: 7, desc: "Вихрь по области (55 ур.)" }
     }
   },
   {
@@ -1455,9 +1455,9 @@ const HERO_ROSTER = [
     scale: 0.78,
     skills: {
       q: { key: "Q", name: "Бластер", icon: "gps_fixed", cost: 11, cd: 0.85, desc: "Плазменный луч (19 ур.)" },
-      w: { key: "W", name: "Телепорт", icon: "flash_on", cost: 16, cd: 2.8, desc: "Квантовый блинк + щит" },
-      e: { key: "E", name: "Граната", icon: "flare", cost: 24, cd: 3.2, desc: "Плазмо-граната (32 ур.)" },
-      r: { key: "R", name: "Орбита", icon: "rocket_launch", cost: 42, cd: 7.5, desc: "Орбитальный лазер (56 ур.)" }
+      w: { key: "W", name: "Телепорт", icon: "flash_on", cost: 16, cd: 2.8, desc: "Квантовый блинк + стан" },
+      e: { key: "E", name: "Граната", icon: "flare", cost: 24, cd: 3.2, desc: "Плазмо-граната (34 ур.)" },
+      r: { key: "R", name: "Орбита", icon: "rocket_launch", cost: 42, cd: 7.5, desc: "Орбитальный лазер (58 ур.)" }
     }
   },
   {
@@ -1471,10 +1471,10 @@ const HERO_ROSTER = [
     speed: 4.8,
     scale: 0.92,
     skills: {
-      q: { key: "Q", name: "Укус", icon: "pets", cost: 10, cd: 0.85, desc: "Стремительный рывок (17 ур.)" },
-      w: { key: "W", name: "Мартини", icon: "local_bar", cost: 18, cd: 3.5, desc: "Коктейль (+20 HP и щит)" },
-      e: { key: "E", name: "Роман", icon: "menu_book", cost: 22, cd: 3, desc: "Бросок рукописи (28 ур.)" },
-      r: { key: "R", name: "Приус", icon: "directions_car", cost: 40, cd: 7, desc: "Таран на Приусе (48 ур.)" }
+      q: { key: "Q", name: "Укус", icon: "pets", cost: 10, cd: 0.85, desc: "Стремительный рывок (19 ур.)" },
+      w: { key: "W", name: "Мартини", icon: "local_bar", cost: 18, cd: 3.5, desc: "+22 HP, +20 MP и ускорение" },
+      e: { key: "E", name: "Роман", icon: "menu_book", cost: 22, cd: 3, desc: "Бросок рукописи (30 ур.)" },
+      r: { key: "R", name: "Приус", icon: "directions_car", cost: 40, cd: 7, desc: "Таран на Приусе (52 ур.)" }
     }
   },
   {
@@ -1488,10 +1488,10 @@ const HERO_ROSTER = [
     speed: 4.9,
     scale: 1,
     skills: {
-      q: { key: "Q", name: "Гиггити", icon: "flash_on", cost: 10, cd: 0.75, desc: "Серия тычков (18 ур.)" },
-      w: { key: "W", name: "Вираж", icon: "air", cost: 15, cd: 2.6, desc: "Уворот + ускорение" },
-      e: { key: "E", name: "Штурвал", icon: "flight", cost: 24, cd: 3, desc: "Воздушный таран (30 ур.)" },
-      r: { key: "R", name: "Боинг", icon: "airplanemode_active", cost: 40, cd: 7, desc: "Ковровый авианалёт (52 ур.)" }
+      q: { key: "Q", name: "Гиггити", icon: "flash_on", cost: 10, cd: 0.75, desc: "Тройная серия ударов (25 ур.)" },
+      w: { key: "W", name: "Вираж", icon: "air", cost: 15, cd: 2.6, desc: "Рывок + форсаж скорости" },
+      e: { key: "E", name: "Штурвал", icon: "flight", cost: 24, cd: 3, desc: "Воздушный таран (36 ур.)" },
+      r: { key: "R", name: "Боинг", icon: "airplanemode_active", cost: 40, cd: 7, desc: "Ковровый авианалёт (64 ур.)" }
     }
   },
   {
@@ -1505,10 +1505,10 @@ const HERO_ROSTER = [
     speed: 4.3,
     scale: 1.02,
     skills: {
-      q: { key: "Q", name: "Тайзер", icon: "gavel", cost: 12, cd: 0.95, desc: "Электрошок копа (18 ур.)" },
-      w: { key: "W", name: "Сирена", icon: "local_police", cost: 16, cd: 3, desc: "Бронещит полиции" },
-      e: { key: "E", name: "Форсаж", icon: "speed", cost: 24, cd: 2.9, desc: "Турбо-таран коляской (32 ур.)" },
-      r: { key: "R", name: "Штурм", icon: "security", cost: 40, cd: 7.2, desc: "Шквал пуль спецназа (52 ур.)" }
+      q: { key: "Q", name: "Тайзер", icon: "gavel", cost: 12, cd: 0.95, desc: "Электрошок + стан (18 ур.)" },
+      w: { key: "W", name: "Сирена", icon: "local_police", cost: 16, cd: 3, desc: "Аура сирены + оглушение" },
+      e: { key: "E", name: "Форсаж", icon: "speed", cost: 24, cd: 2.9, desc: "Турбо-таран коляской (34 ур.)" },
+      r: { key: "R", name: "Штурм", icon: "security", cost: 40, cd: 7.2, desc: "Шквал пуль спецназа (65 ур.)" }
     }
   },
   {
@@ -1522,10 +1522,10 @@ const HERO_ROSTER = [
     speed: 4.2,
     scale: 1.08,
     skills: {
-      q: { key: "Q", name: "Клюв", icon: "hardware", cost: 11, cd: 0.9, desc: "Яростный клевок (19 ур.)" },
-      w: { key: "W", name: "Перья", icon: "shield", cost: 15, cd: 3, desc: "Перьевой вихрь-щит" },
-      e: { key: "E", name: "Шквал", icon: "cyclone", cost: 24, cd: 3, desc: "Веер острых перьев (30 ур.)" },
-      r: { key: "R", name: "Ярость", icon: "whatshot", cost: 40, cd: 7, desc: "Огненный метеор-прыжок (54 ур.)" }
+      q: { key: "Q", name: "Клюв", icon: "hardware", cost: 11, cd: 0.9, desc: "Яростный клевок (21 ур.)" },
+      w: { key: "W", name: "Перья", icon: "shield", cost: 15, cd: 3, desc: "Перьевой вихрь вокруг" },
+      e: { key: "E", name: "Шквал", icon: "cyclone", cost: 24, cd: 3, desc: "Веер из 5 острых перьев" },
+      r: { key: "R", name: "Ярость", icon: "whatshot", cost: 40, cd: 7, desc: "Огненный метеор-прыжок (56 ур.)" }
     }
   },
   {
@@ -1539,214 +1539,173 @@ const HERO_ROSTER = [
     speed: 4.4,
     scale: 1.02,
     skills: {
-      q: { key: "Q", name: "Дзюдо", icon: "sports_kabaddi", cost: 12, cd: 0.9, desc: "Бросок через бедро (20 ур.)" },
+      q: { key: "Q", name: "Дзюдо", icon: "sports_kabaddi", cost: 12, cd: 0.9, desc: "Бросок через бедро (22 ур.)" },
       w: { key: "W", name: "Дроны", icon: "flight_takeoff", cost: 20, cd: 3.5, desc: "Призыв 2 боевых БПЛА" },
-      e: { key: "E", name: "Калибр", icon: "rocket", cost: 24, cd: 2.8, desc: "Залп крылатых ракет (36 ур.)" },
-      r: { key: "R", name: "Орешник", icon: "rocket_launch", cost: 42, cd: 7.2, desc: "Гиперзвуковой залп (62 ур.)" }
+      e: { key: "E", name: "Калибр", icon: "rocket", cost: 24, cd: 2.8, desc: "Залп крылатых ракет (40 ур.)" },
+      r: { key: "R", name: "Орешник", icon: "rocket_launch", cost: 42, cd: 7.2, desc: "Гиперзвуковой залп (69 ур.)" }
+    }
+  },
+  {
+    id: "uzi",
+    name: "Узи Дорман",
+    title: "Рабочий Дрон с Рельсотроном",
+    faction: "Murder Drones",
+    accentColor: "#c084fc",
+    ringColor: 12616956,
+    maxHp: 105,
+    speed: 4.6,
+    scale: 0.9,
+    skills: {
+      q: { key: "Q", name: "Solver", icon: "emergency", cost: 12, cd: 0.9, desc: "Телекинез-импульс (21 ур.)" },
+      w: { key: "W", name: "Крылья", icon: "air", cost: 16, cd: 2.8, desc: "Рывок на крыльях дрона + щит" },
+      e: { key: "E", name: "Укус Хвоста", icon: "pest_control", cost: 22, cd: 2.9, desc: "Выпад хвоста-монстра (33 ур.)" },
+      r: { key: "R", name: "Рельсотрон", icon: "bolt", cost: 42, cd: 7, desc: "Фотонный луч смерти (66 ур.)" }
+    }
+  },
+  {
+    id: "pudge",
+    name: "Пудж (Мясник)",
+    title: "Король Хука из Dota 2",
+    faction: "Dota 2",
+    accentColor: "#84cc16",
+    ringColor: 8702998,
+    maxHp: 165,
+    speed: 3.9,
+    scale: 1.12,
+    skills: {
+      q: { key: "Q", name: "Meat Hook", icon: "phishing", cost: 14, cd: 1.4, desc: "Крюк притягивает врага (26 ур.)" },
+      w: { key: "W", name: "Rot (Гниль)", icon: "coronavirus", cost: 16, cd: 3.2, desc: "Ядовитое облако вокруг" },
+      e: { key: "E", name: "Тесак", icon: "carpenter", cost: 22, cd: 2.6, desc: "Рубящий удар мясника (34 ур.)" },
+      r: { key: "R", name: "Dismember", icon: "restaurant", cost: 40, cd: 6.8, desc: "Расчленение + вампиризм (58 ур.)" }
+    }
+  },
+  {
+    id: "invoker",
+    name: "Инвокер",
+    title: "Архимаг Квас-Векс-Экзорт",
+    faction: "Dota 2",
+    accentColor: "#e879f9",
+    ringColor: 15235577,
+    maxHp: 100,
+    speed: 4.5,
+    scale: 1,
+    skills: {
+      q: { key: "Q", name: "Cold Snap", icon: "ac_unit", cost: 12, cd: 0.9, desc: "Ледяной разряд + заморозка" },
+      w: { key: "W", name: "EMP", icon: "blur_circular", cost: 18, cd: 3.2, desc: "ЭМИ-сфера сжигает ману" },
+      e: { key: "E", name: "Sun Strike", icon: "wb_sunny", cost: 24, cd: 3, desc: "Солнечный удар с небес (38 ур.)" },
+      r: { key: "R", name: "Chaos Meteor", icon: "local_fire_department", cost: 42, cd: 7.2, desc: "Пылающий метеорит (64 ур.)" }
+    }
+  },
+  {
+    id: "pyro",
+    name: "Поджигатель (Pyro)",
+    title: "Пироман в Противогазе",
+    faction: "Team Fortress 2",
+    accentColor: "#f97316",
+    ringColor: 16347926,
+    maxHp: 125,
+    speed: 4.4,
+    scale: 1,
+    skills: {
+      q: { key: "Q", name: "Огнемёт", icon: "whatshot", cost: 11, cd: 0.8, desc: "Струя пламени в упор (22 ур.)" },
+      w: { key: "W", name: "Сжатый Воздух", icon: "air", cost: 15, cd: 2.5, desc: "Airblast отбрасывает врагов" },
+      e: { key: "E", name: "Ракетница", icon: "flare", cost: 22, cd: 2.8, desc: "Сигнальный выстрел (34 ур.)" },
+      r: { key: "R", name: "Армагеддон", icon: "fireplace", cost: 40, cd: 6.8, desc: "Огненное кольцо смерти (60 ур.)" }
+    }
+  },
+  {
+    id: "heavy",
+    name: "Пулемётчик (Heavy)",
+    title: "Хэви и Пулемёт «Саша»",
+    faction: "Team Fortress 2",
+    accentColor: "#dc2626",
+    ringColor: 14427686,
+    maxHp: 160,
+    speed: 3.85,
+    scale: 1.12,
+    skills: {
+      q: { key: "Q", name: "Саша", icon: "gps_fixed", cost: 12, cd: 0.85, desc: "Очередь из минигана (24 ур.)" },
+      w: { key: "W", name: "Бутерброд", icon: "lunch_dining", cost: 18, cd: 3.8, desc: "Сэндвич лечит +32 HP!" },
+      e: { key: "E", name: "Хук Хэви", icon: "sports_mma", cost: 20, cd: 2.5, desc: "Сокрушительный кулак (32 ур.)" },
+      r: { key: "R", name: "Убер-Заряд", icon: "shield", cost: 40, cd: 7.2, desc: "Шквал пуль + неуязвимость" }
+    }
+  },
+  {
+    id: "steve",
+    name: "Стив",
+    title: "Мастер Алмазной Кирки",
+    faction: "Minecraft",
+    accentColor: "#06b6d4",
+    ringColor: 440020,
+    maxHp: 130,
+    speed: 4.35,
+    scale: 1,
+    skills: {
+      q: { key: "Q", name: "Алмазный Меч", icon: "hardware", cost: 11, cd: 0.85, desc: "Крит в прыжке (22 ур.)" },
+      w: { key: "W", name: "Золотое Яблоко", icon: "nutrition", cost: 18, cd: 3.5, desc: "+25 HP + щит регенерации" },
+      e: { key: "E", name: "Блок Динамита", icon: "local_fire_department", cost: 24, cd: 3, desc: "Взрыв TNT по области (38 ур.)" },
+      r: { key: "R", name: "Эндер-Жемчуг", icon: "public", cost: 40, cd: 6.8, desc: "Телепорт + взрыв Края (58 ур.)" }
     }
   }
 ];
-const MAP_HALF = 18;
-const LANE_WAYPOINTS = {
-  top: [
-    new THREE.Vector3(-12.5, 0, 12.5),
-    new THREE.Vector3(-14.2, 0, 4),
-    new THREE.Vector3(-14.2, 0, -6.5),
-    new THREE.Vector3(-13.8, 0, -13.8),
-    new THREE.Vector3(-5.5, 0, -14.2),
-    new THREE.Vector3(4.5, 0, -14.2),
-    new THREE.Vector3(12.5, 0, -12.5)
-  ],
-  mid: [
-    new THREE.Vector3(-12.2, 0, 12.2),
-    new THREE.Vector3(-6.2, 0, 6.2),
-    new THREE.Vector3(0, 0, 0),
-    new THREE.Vector3(6.2, 0, -6.2),
-    new THREE.Vector3(12.2, 0, -12.2)
-  ],
-  bot: [
-    new THREE.Vector3(-12.5, 0, 12.5),
-    new THREE.Vector3(-4.5, 0, 14.2),
-    new THREE.Vector3(5.5, 0, 14.2),
-    new THREE.Vector3(13.8, 0, 13.8),
-    new THREE.Vector3(14.2, 0, 5.5),
-    new THREE.Vector3(14.2, 0, -4.5),
-    new THREE.Vector3(12.5, 0, -12.5)
-  ]
-};
-function createQuahogDotaTextures() {
+const MAP_HALF = 24;
+function createSandboxGridTextures() {
   const mapCanvas = document.createElement("canvas");
   mapCanvas.width = 1024;
   mapCanvas.height = 1024;
   const ctx = mapCanvas.getContext("2d");
-  const toPx = (wx, wz) => ({
-    x: (wx + MAP_HALF) / (MAP_HALF * 2) * 1024,
-    y: (wz + MAP_HALF) / (MAP_HALF * 2) * 1024
-  });
-  const bgGrad = ctx.createLinearGradient(0, 1024, 1024, 0);
-  bgGrad.addColorStop(0, "#418332");
-  bgGrad.addColorStop(0.32, "#38712c");
-  bgGrad.addColorStop(0.46, "#2d5336");
-  bgGrad.addColorStop(0.5, "#253c34");
-  bgGrad.addColorStop(0.54, "#36323f");
-  bgGrad.addColorStop(0.75, "#2c2635");
-  bgGrad.addColorStop(1, "#211c29");
+  const bgGrad = ctx.createRadialGradient(512, 512, 40, 512, 512, 720);
+  bgGrad.addColorStop(0, "#334155");
+  bgGrad.addColorStop(0.65, "#1e293b");
+  bgGrad.addColorStop(1, "#0f172a");
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 45; i++) {
-    const cx = Math.random() * 1024;
-    const cy = Math.random() * 1024;
-    const isDire = cx + (1024 - cy) > 1024;
-    const rad = 40 + Math.random() * 85;
-    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad);
-    if (isDire) {
-      g.addColorStop(0, "rgba(63, 55, 78, 0.25)");
-      g.addColorStop(1, "rgba(63, 55, 78, 0)");
-    } else {
-      g.addColorStop(0, "rgba(101, 163, 13, 0.22)");
-      g.addColorStop(1, "rgba(101, 163, 13, 0)");
-    }
-    ctx.fillStyle = g;
+  const cells = 48;
+  const step = 1024 / cells;
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= cells; i++) {
+    const p = i * step;
     ctx.beginPath();
-    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(p, 0);
+    ctx.lineTo(p, 1024);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, p);
+    ctx.lineTo(1024, p);
+    ctx.stroke();
   }
-  for (let i = 0; i < 28e3; i++) {
-    const x = Math.random() * 1024;
-    const y = Math.random() * 1024;
-    const isDireSide = x + (1024 - y) > 1024;
-    if (isDireSide) {
-      const r = Math.random();
-      ctx.fillStyle = r > 0.65 ? "rgba(148, 163, 184, 0.11)" : r > 0.2 ? "rgba(15, 23, 42, 0.16)" : "rgba(234, 88, 12, 0.14)";
-    } else {
-      const r = Math.random();
-      ctx.fillStyle = r > 0.65 ? "rgba(163, 230, 53, 0.15)" : r > 0.15 ? "rgba(20, 83, 45, 0.16)" : "rgba(253, 224, 71, 0.22)";
-    }
-    ctx.fillRect(x, y, 2 + i % 2, 2 + (i + 1) % 2);
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+  ctx.lineWidth = 2;
+  for (let i = 0; i <= cells; i += 4) {
+    const p = i * step;
+    ctx.beginPath();
+    ctx.moveTo(p, 0);
+    ctx.lineTo(p, 1024);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, p);
+    ctx.lineTo(1024, p);
+    ctx.stroke();
   }
-  const camps = [
-    [-8.5, 4.2],
-    [-4.2, 9.2],
-    [-10.2, -3.5],
-    [3.5, 10.2],
-    [8.5, -4.2],
-    [4.2, -9.2],
-    [10.2, 3.5],
-    [-3.5, -10.2]
-  ];
-  camps.forEach(([cx, cz]) => {
-    const p = toPx(cx, cz);
-    const rGrad = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, 38);
-    rGrad.addColorStop(0, "rgba(133, 102, 68, 0.92)");
-    rGrad.addColorStop(0.65, "rgba(92, 70, 48, 0.6)");
-    rGrad.addColorStop(1, "rgba(92, 70, 48, 0)");
-    ctx.fillStyle = rGrad;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 38, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(214, 198, 165, 0.35)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 18, 0, Math.PI * 2);
-    ctx.stroke();
-  });
-  const drawRoadLane = (points, widthPx) => {
-    ctx.save();
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = "rgba(71, 85, 105, 0.55)";
-    ctx.lineWidth = widthPx + 20;
-    ctx.beginPath();
-    points.forEach((pt, idx) => {
-      const p = toPx(pt.x, pt.z);
-      if (idx === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    });
-    ctx.stroke();
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = widthPx + 12;
-    ctx.stroke();
-    ctx.strokeStyle = "#1e293b";
-    ctx.lineWidth = widthPx;
-    ctx.stroke();
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.45)";
-    ctx.lineWidth = widthPx * 0.62;
-    ctx.stroke();
-    ctx.strokeStyle = "rgba(250, 204, 21, 0.78)";
-    ctx.lineWidth = 3;
-    ctx.setLineDash([14, 12]);
-    ctx.stroke();
-    ctx.restore();
-  };
-  drawRoadLane(LANE_WAYPOINTS.top, 46);
-  drawRoadLane(LANE_WAYPOINTS.mid, 50);
-  drawRoadLane(LANE_WAYPOINTS.bot, 46);
-  const radBase = toPx(-13.2, 13.2);
-  ctx.fillStyle = "#475569";
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.arc(radBase.x, radBase.y, 120, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = "#38bdf8";
-  ctx.lineWidth = 6;
+  ctx.arc(512, 512, 130, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(radBase.x, radBase.y, 94, 0, Math.PI * 2);
-  ctx.stroke();
-  const direBase = toPx(13.2, -13.2);
-  ctx.fillStyle = "#18181b";
-  ctx.beginPath();
-  ctx.arc(direBase.x, direBase.y, 120, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = "#f97316";
-  ctx.lineWidth = 6;
-  ctx.stroke();
-  ctx.strokeStyle = "rgba(251, 146, 60, 0.45)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(direBase.x, direBase.y, 94, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.save();
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "#57534e";
-  ctx.lineWidth = 96;
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.quadraticCurveTo(420, 560, 1024, 1024);
-  ctx.stroke();
-  ctx.strokeStyle = "#0369a1";
-  ctx.lineWidth = 74;
-  ctx.stroke();
-  const midBridge = toPx(0, 0);
-  ctx.save();
-  ctx.translate(midBridge.x, midBridge.y);
-  ctx.rotate(-Math.PI / 4);
-  ctx.fillStyle = "#78350f";
-  ctx.fillRect(-46, -28, 92, 56);
-  ctx.strokeStyle = "#d97706";
+  ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
   ctx.lineWidth = 3;
-  ctx.strokeRect(-46, -28, 92, 56);
-  ctx.restore();
-  ctx.restore();
+  ctx.setLineDash([16, 12]);
+  ctx.beginPath();
+  ctx.arc(512, 512, 320, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 14;
+  ctx.strokeRect(10, 10, 1004, 1004);
   const mapTex = new THREE.CanvasTexture(mapCanvas);
   mapTex.colorSpace = THREE.SRGBColorSpace;
   mapTex.anisotropy = 8;
-  const waterCanvas = document.createElement("canvas");
-  waterCanvas.width = 256;
-  waterCanvas.height = 256;
-  const wCtx = waterCanvas.getContext("2d");
-  wCtx.fillStyle = "#0284c7";
-  wCtx.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 420; i++) {
-    wCtx.fillStyle = i % 2 === 0 ? "rgba(186, 230, 253, 0.25)" : "rgba(7, 89, 133, 0.35)";
-    wCtx.fillRect(Math.random() * 256, Math.random() * 256, 18 + Math.random() * 24, 2);
-  }
-  const waterTex = new THREE.CanvasTexture(waterCanvas);
-  waterTex.wrapS = THREE.RepeatWrapping;
-  waterTex.wrapT = THREE.RepeatWrapping;
-  waterTex.repeat.set(1, 14);
-  waterTex.colorSpace = THREE.SRGBColorSpace;
   const fabricCanvas = document.createElement("canvas");
   fabricCanvas.width = 128;
   fabricCanvas.height = 128;
@@ -1763,7 +1722,7 @@ function createQuahogDotaTextures() {
   fabricBump.wrapS = THREE.RepeatWrapping;
   fabricBump.wrapT = THREE.RepeatWrapping;
   fabricBump.repeat.set(8, 8);
-  return { mapTex, waterTex, fabricBump };
+  return { mapTex, fabricBump };
 }
 function enableShadows(obj) {
   obj.traverse((child) => {
@@ -2358,6 +2317,430 @@ function buildChickenBossRig(fabricBump, ringColor = 15680580) {
   enableShadows(root);
   return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, shieldMesh, hitFlashMat };
 }
+function buildUziHeroRig(fabricBump, ringColor = 12616956) {
+  const root = new THREE.Group();
+  const hitFlashMat = [];
+  const shellMat = new THREE.MeshStandardMaterial({ color: 15857145, roughness: 0.35, metalness: 0.4 });
+  const hoodieMat = new THREE.MeshStandardMaterial({ color: 1973067, roughness: 0.78, bumpMap: fabricBump, bumpScale: 0.015 });
+  const beanieMat = new THREE.MeshStandardMaterial({ color: 3223169, roughness: 0.85 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: 8266446, roughness: 0.55 });
+  const visorMat = new THREE.MeshBasicMaterial({ color: 12616956 });
+  const screenMat = new THREE.MeshStandardMaterial({ color: 593174, roughness: 0.2 });
+  const railgunMat = new THREE.MeshStandardMaterial({ color: 988970, roughness: 0.3, metalness: 0.85 });
+  const railGlowMat = new THREE.MeshBasicMaterial({ color: 4906624 });
+  hitFlashMat.push(hoodieMat, beanieMat);
+  root.add(createSelectionRing(ringColor, 0.5));
+  const buildLeg = (xOffset) => {
+    const leg = new THREE.Group();
+    leg.position.set(xOffset, 0.46, 0);
+    const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.06, 0.28, 12), shellMat);
+    thigh.position.y = -0.16;
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.24), hoodieMat);
+    boot.position.set(0, -0.36, 0.04);
+    leg.add(thigh, boot);
+    return leg;
+  };
+  const leftLeg = buildLeg(-0.14);
+  const rightLeg = buildLeg(0.14);
+  root.add(leftLeg, rightLeg);
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.48, 0);
+  const jacket = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.48, 16), hoodieMat);
+  jacket.position.y = 0.26;
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.44, 0.46), new THREE.MeshStandardMaterial({ color: 9647082 }));
+  stripe.position.y = 0.26;
+  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.36, 6, 8), railgunMat);
+  tail.rotation.x = -0.7;
+  tail.position.set(0, 0.25, -0.28);
+  const tailTip = new THREE.Mesh(new THREE.OctahedronGeometry(0.07, 0), visorMat);
+  tailTip.position.set(0, 0.42, -0.44);
+  torso.add(jacket, stripe, tail, tailTip);
+  const head = new THREE.Group();
+  head.position.set(0, 0.56, 0);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 18), shellMat);
+  skull.scale.set(1.08, 0.96, 0.96);
+  skull.position.y = 0.22;
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.12), screenMat);
+  visor.position.set(0, 0.22, 0.19);
+  const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.02), visorMat);
+  eyeL.position.set(-0.08, 0.22, 0.255);
+  const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.02), visorMat);
+  eyeR.position.set(0.08, 0.22, 0.255);
+  const hairL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.22, 0.14), hairMat);
+  hairL.position.set(-0.22, 0.18, 0.08);
+  const hairR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.22, 0.14), hairMat);
+  hairR.position.set(0.22, 0.18, 0.08);
+  const beanie = new THREE.Mesh(new THREE.SphereGeometry(0.255, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), beanieMat);
+  beanie.position.set(0, 0.26, -0.02);
+  const pompom = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), hairMat);
+  pompom.position.set(0, 0.52, -0.04);
+  head.add(skull, visor, eyeL, eyeR, hairL, hairR, beanie, pompom);
+  torso.add(head);
+  const buildArm = (xOffset, withRailgun = false) => {
+    const arm = new THREE.Group();
+    arm.position.set(xOffset, 0.46, 0);
+    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.24, 8, 10), hoodieMat);
+    sleeve.position.y = -0.16;
+    arm.add(sleeve);
+    if (withRailgun) {
+      const gunBody = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.62), railgunMat);
+      gunBody.position.set(0, -0.32, 0.22);
+      const coreGlow = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.04, 0.48), railGlowMat);
+      coreGlow.position.set(0, -0.32, 0.24);
+      arm.add(gunBody, coreGlow);
+    }
+    return arm;
+  };
+  const leftArm = buildArm(-0.28, false);
+  const rightArm = buildArm(0.28, true);
+  torso.add(leftArm, rightArm);
+  const shieldMesh = createShieldSphere(ringColor, 0.86);
+  root.add(shieldMesh, torso);
+  enableShadows(root);
+  return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, shieldMesh, hitFlashMat };
+}
+function buildPudgeHeroRig(fabricBump, ringColor = 8702998) {
+  const root = new THREE.Group();
+  const hitFlashMat = [];
+  const fleshMat = new THREE.MeshStandardMaterial({ color: 14067332, roughness: 0.72, bumpMap: fabricBump, bumpScale: 0.02 });
+  const apronMat = new THREE.MeshStandardMaterial({ color: 8330525, roughness: 0.85, bumpMap: fabricBump, bumpScale: 0.025 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: 1467700, roughness: 0.75 });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 13358561, roughness: 0.25, metalness: 0.9 });
+  const rotMat = new THREE.MeshBasicMaterial({ color: 8702998 });
+  hitFlashMat.push(fleshMat, apronMat);
+  root.add(createSelectionRing(ringColor, 0.6));
+  const buildLeg = (xOffset) => {
+    const leg = new THREE.Group();
+    leg.position.set(xOffset, 0.52, 0);
+    const stump = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.14, 0.42, 14), fleshMat);
+    stump.position.y = -0.22;
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.34), apronMat);
+    boot.position.set(0, -0.46, 0.05);
+    leg.add(stump, boot);
+    return leg;
+  };
+  const leftLeg = buildLeg(-0.22);
+  const rightLeg = buildLeg(0.22);
+  root.add(leftLeg, rightLeg);
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.54, 0);
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.54, 22, 18), fleshMat);
+  belly.scale.set(1.12, 1.05, 1.02);
+  belly.position.set(0, 0.46, 0.04);
+  const apron = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.72, 0.12), apronMat);
+  apron.position.set(0, 0.42, 0.5);
+  const stitch = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.06), rotMat);
+  stitch.position.set(0.18, 0.48, 0.54);
+  torso.add(belly, apron, stitch);
+  const head = new THREE.Group();
+  head.position.set(0, 0.98, 0.05);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.26, 18, 16), fleshMat);
+  skull.position.y = 0.22;
+  const mohawk = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.24, 0.32), hairMat);
+  mohawk.position.set(0, 0.46, 0);
+  const eyeGlow = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.05, 0.05), rotMat);
+  eyeGlow.position.set(0, 0.26, 0.24);
+  head.add(skull, mohawk, eyeGlow);
+  torso.add(head);
+  const buildArm = (xOffset, tool) => {
+    const arm = new THREE.Group();
+    arm.position.set(xOffset, 0.76, 0);
+    const armMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.34, 8, 12), fleshMat);
+    armMesh.position.y = -0.22;
+    arm.add(armMesh);
+    if (tool === "cleaver") {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.44, 0.2), metalMat);
+      blade.position.set(0, -0.52, 0.18);
+      blade.rotation.x = Math.PI / 2;
+      arm.add(blade);
+    } else {
+      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.032, 8, 16, Math.PI * 1.4), metalMat);
+      hook.position.set(0, -0.48, 0.16);
+      arm.add(hook);
+    }
+    return arm;
+  };
+  const leftArm = buildArm(-0.52, "cleaver");
+  const rightArm = buildArm(0.52, "hook");
+  torso.add(leftArm, rightArm);
+  const shieldMesh = createShieldSphere(ringColor, 1.02);
+  root.add(shieldMesh, torso);
+  enableShadows(root);
+  return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, bellyMesh: belly, shieldMesh, hitFlashMat };
+}
+function buildInvokerHeroRig(fabricBump, ringColor = 15235577) {
+  const root = new THREE.Group();
+  const hitFlashMat = [];
+  const skinMat = new THREE.MeshPhysicalMaterial({ color: 16639626, roughness: 0.55 });
+  const robeMat = new THREE.MeshStandardMaterial({ color: 5774471, roughness: 0.72, bumpMap: fabricBump, bumpScale: 0.015 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 16436245, roughness: 0.25, metalness: 0.85 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: 16710083, roughness: 0.5 });
+  hitFlashMat.push(robeMat, goldMat);
+  root.add(createSelectionRing(ringColor, 0.54));
+  const buildLeg = (xOffset) => {
+    const leg = new THREE.Group();
+    leg.position.set(xOffset, 0.58, 0);
+    const limb = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.32, 8, 12), robeMat);
+    limb.position.y = -0.22;
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.09, 0.28), goldMat);
+    boot.position.set(0, -0.5, 0.04);
+    leg.add(limb, boot);
+    return leg;
+  };
+  const leftLeg = buildLeg(-0.14);
+  const rightLeg = buildLeg(0.14);
+  root.add(leftLeg, rightLeg);
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.6, 0);
+  const tunic = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.22, 0.62, 18), robeMat);
+  tunic.position.y = 0.32;
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.05, 8, 16, Math.PI * 1.3), goldMat);
+  collar.rotation.x = Math.PI / 2;
+  collar.rotation.z = -0.5;
+  collar.position.set(0, 0.62, -0.02);
+  const cape = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.82, 0.05), robeMat);
+  cape.position.set(0, 0.25, -0.22);
+  cape.rotation.x = 0.14;
+  torso.add(tunic, collar, cape);
+  const orbColors = [3718648, 15235577, 16347926];
+  const orbCoords = [
+    [-0.42, 0.92, -0.1],
+    [0, 1.15, -0.18],
+    [0.42, 0.92, -0.1]
+  ];
+  orbCoords.forEach(([ox, oy, oz], idx) => {
+    const orb = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 12, 12),
+      new THREE.MeshBasicMaterial({ color: orbColors[idx] })
+    );
+    orb.position.set(ox, oy, oz);
+    torso.add(orb);
+  });
+  const head = new THREE.Group();
+  head.position.set(0, 0.66, 0.01);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 16), skinMat);
+  skull.position.y = 0.24;
+  const hair = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.36, 8), hairMat);
+  hair.position.set(0, 0.44, -0.04);
+  hair.rotation.x = -0.35;
+  const eyes = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.04), new THREE.MeshBasicMaterial({ color: 16777215 }));
+  eyes.position.set(0, 0.26, 0.2);
+  head.add(skull, hair, eyes);
+  torso.add(head);
+  const buildArm = (xOffset) => {
+    const arm = new THREE.Group();
+    arm.position.set(xOffset, 0.58, 0);
+    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.34, 8, 12), robeMat);
+    sleeve.position.y = -0.22;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), skinMat);
+    hand.position.y = -0.44;
+    arm.add(sleeve, hand);
+    return arm;
+  };
+  const leftArm = buildArm(-0.31);
+  const rightArm = buildArm(0.31);
+  torso.add(leftArm, rightArm);
+  const shieldMesh = createShieldSphere(ringColor, 0.92);
+  root.add(shieldMesh, torso);
+  enableShadows(root);
+  return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, shieldMesh, hitFlashMat };
+}
+function buildPyroHeroRig(fabricBump, ringColor = 16347926) {
+  const root = new THREE.Group();
+  const hitFlashMat = [];
+  const suitMat = new THREE.MeshStandardMaterial({ color: 14427686, roughness: 0.68, bumpMap: fabricBump, bumpScale: 0.02 });
+  const maskMat = new THREE.MeshStandardMaterial({ color: 1579035, roughness: 0.45, metalness: 0.35 });
+  const lensMat = new THREE.MeshBasicMaterial({ color: 16707722 });
+  const tankMat = new THREE.MeshStandardMaterial({ color: 6583435, roughness: 0.3, metalness: 0.85 });
+  hitFlashMat.push(suitMat, tankMat);
+  root.add(createSelectionRing(ringColor, 0.54));
+  const buildLeg = (xOffset) => {
+    const leg = new THREE.Group();
+    leg.position.set(xOffset, 0.56, 0);
+    const limb = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.28, 8, 12), suitMat);
+    limb.position.y = -0.2;
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.3), maskMat);
+    boot.position.set(0, -0.46, 0.04);
+    leg.add(limb, boot);
+    return leg;
+  };
+  const leftLeg = buildLeg(-0.16);
+  const rightLeg = buildLeg(0.16);
+  root.add(leftLeg, rightLeg);
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.58, 0);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.26, 0.62, 18), suitMat);
+  body.position.y = 0.32;
+  const fuelTank = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.54, 14), tankMat);
+  fuelTank.position.set(0, 0.36, -0.28);
+  torso.add(body, fuelTank);
+  const head = new THREE.Group();
+  head.position.set(0, 0.66, 0);
+  const mask = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 16), maskMat);
+  mask.position.y = 0.24;
+  const lensL = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.05, 14), lensMat);
+  lensL.rotation.x = Math.PI / 2;
+  lensL.position.set(-0.085, 0.28, 0.21);
+  const lensR = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.05, 14), lensMat);
+  lensR.rotation.x = Math.PI / 2;
+  lensR.position.set(0.085, 0.28, 0.21);
+  const filter = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.14, 12), tankMat);
+  filter.rotation.x = Math.PI / 2;
+  filter.position.set(0, 0.16, 0.24);
+  head.add(mask, lensL, lensR, filter);
+  torso.add(head);
+  const buildArm = (xOffset, withFlamethrower = false) => {
+    const arm = new THREE.Group();
+    arm.position.set(xOffset, 0.56, 0);
+    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.3, 8, 12), suitMat);
+    sleeve.position.y = -0.2;
+    arm.add(sleeve);
+    if (withFlamethrower) {
+      const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 0.68, 12), tankMat);
+      nozzle.rotation.x = Math.PI / 2;
+      nozzle.position.set(0, -0.36, 0.24);
+      const pilotFlame = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), new THREE.MeshBasicMaterial({ color: 16347926 }));
+      pilotFlame.position.set(0, -0.36, 0.62);
+      arm.add(nozzle, pilotFlame);
+    }
+    return arm;
+  };
+  const leftArm = buildArm(-0.34, false);
+  const rightArm = buildArm(0.34, true);
+  torso.add(leftArm, rightArm);
+  const shieldMesh = createShieldSphere(ringColor, 0.92);
+  root.add(shieldMesh, torso);
+  enableShadows(root);
+  return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, shieldMesh, hitFlashMat };
+}
+function buildHeavyHeroRig(fabricBump, ringColor = 14427686) {
+  const root = new THREE.Group();
+  const hitFlashMat = [];
+  const skinMat = new THREE.MeshPhysicalMaterial({ color: 16106139, roughness: 0.6 });
+  const vestMat = new THREE.MeshStandardMaterial({ color: 12131356, roughness: 0.75, bumpMap: fabricBump, bumpScale: 0.02 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: 3359061, roughness: 0.8 });
+  const gunMat = new THREE.MeshStandardMaterial({ color: 988970, roughness: 0.3, metalness: 0.9 });
+  const ammoMat = new THREE.MeshStandardMaterial({ color: 16436245, roughness: 0.25, metalness: 0.85 });
+  hitFlashMat.push(vestMat, pantsMat);
+  root.add(createSelectionRing(ringColor, 0.6));
+  const buildLeg = (xOffset) => {
+    const leg = new THREE.Group();
+    leg.position.set(xOffset, 0.52, 0);
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.26, 8, 12), pantsMat);
+    thigh.position.y = -0.18;
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.34), gunMat);
+    boot.position.set(0, -0.44, 0.05);
+    leg.add(thigh, boot);
+    return leg;
+  };
+  const leftLeg = buildLeg(-0.2);
+  const rightLeg = buildLeg(0.2);
+  root.add(leftLeg, rightLeg);
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.54, 0);
+  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.32, 0.72, 18), vestMat);
+  chest.position.y = 0.38;
+  const ammoBand = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.74, 0.76), ammoMat);
+  ammoBand.rotation.z = 0.42;
+  ammoBand.position.y = 0.38;
+  torso.add(chest, ammoBand);
+  const head = new THREE.Group();
+  head.position.set(0, 0.78, 0.02);
+  const skull = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.36, 16), skinMat);
+  skull.position.y = 0.18;
+  const brow = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.06), new THREE.MeshStandardMaterial({ color: 2696484 }));
+  brow.position.set(0, 0.25, 0.19);
+  head.add(skull, brow);
+  torso.add(head);
+  const buildArm = (xOffset, withMinigun = false) => {
+    const arm = new THREE.Group();
+    arm.position.set(xOffset, 0.66, 0);
+    const bicep = new THREE.Mesh(new THREE.CapsuleGeometry(0.125, 0.32, 8, 12), skinMat);
+    bicep.position.y = -0.2;
+    arm.add(bicep);
+    if (withMinigun) {
+      const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.34, 14), gunMat);
+      drum.rotation.z = Math.PI / 2;
+      drum.position.set(-0.18, -0.38, 0.18);
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.74, 12), gunMat);
+      barrel.rotation.x = Math.PI / 2;
+      barrel.position.set(-0.18, -0.38, 0.45);
+      arm.add(drum, barrel);
+    }
+    return arm;
+  };
+  const leftArm = buildArm(-0.46, false);
+  const rightArm = buildArm(0.46, true);
+  torso.add(leftArm, rightArm);
+  const shieldMesh = createShieldSphere(ringColor, 1);
+  root.add(shieldMesh, torso);
+  enableShadows(root);
+  return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, shieldMesh, hitFlashMat };
+}
+function buildSteveHeroRig(fabricBump, ringColor = 440020) {
+  const root = new THREE.Group();
+  const hitFlashMat = [];
+  const skinMat = new THREE.MeshStandardMaterial({ color: 12749667, roughness: 0.75 });
+  const shirtMat = new THREE.MeshStandardMaterial({ color: 440020, roughness: 0.8, bumpMap: fabricBump, bumpScale: 0.02 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: 3616931, roughness: 0.8, bumpMap: fabricBump, bumpScale: 0.02 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: 4528643, roughness: 0.85 });
+  const diamondMat = new THREE.MeshStandardMaterial({ color: 2282478, emissive: 561586, emissiveIntensity: 0.6, roughness: 0.2, metalness: 0.7 });
+  hitFlashMat.push(shirtMat, pantsMat);
+  root.add(createSelectionRing(ringColor, 0.54));
+  const buildLeg = (xOffset) => {
+    const leg = new THREE.Group();
+    leg.position.set(xOffset, 0.56, 0);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.56, 0.22), pantsMat);
+    box.position.y = -0.28;
+    leg.add(box);
+    return leg;
+  };
+  const leftLeg = buildLeg(-0.12);
+  const rightLeg = buildLeg(0.12);
+  root.add(leftLeg, rightLeg);
+  const torso = new THREE.Group();
+  torso.position.set(0, 0.56, 0);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.62, 0.24), shirtMat);
+  body.position.y = 0.31;
+  torso.add(body);
+  const head = new THREE.Group();
+  head.position.set(0, 0.62, 0);
+  const cubeHead = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), skinMat);
+  cubeHead.position.y = 0.21;
+  const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.11, 0.44), hairMat);
+  hairTop.position.y = 0.38;
+  const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.02), new THREE.MeshBasicMaterial({ color: 3223169 }));
+  eyeL.position.set(-0.09, 0.21, 0.215);
+  const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.02), new THREE.MeshBasicMaterial({ color: 3223169 }));
+  eyeR.position.set(0.09, 0.21, 0.215);
+  head.add(cubeHead, hairTop, eyeL, eyeR);
+  torso.add(head);
+  const buildArm = (xOffset, withSword = false) => {
+    const arm = new THREE.Group();
+    arm.position.set(xOffset, 0.56, 0);
+    const boxArm = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.56, 0.2), skinMat);
+    boxArm.position.y = -0.24;
+    const sleeve = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.18, 0.21), shirtMat);
+    sleeve.position.y = -0.06;
+    arm.add(boxArm, sleeve);
+    if (withSword) {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.64, 0.14), diamondMat);
+      blade.rotation.x = Math.PI / 2;
+      blade.position.set(0, -0.48, 0.34);
+      const guard = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, 0.28), hairMat);
+      guard.position.set(0, -0.48, 0.08);
+      arm.add(blade, guard);
+    }
+    return arm;
+  };
+  const leftArm = buildArm(-0.34, false);
+  const rightArm = buildArm(0.34, true);
+  torso.add(leftArm, rightArm);
+  const shieldMesh = createShieldSphere(ringColor, 0.92);
+  root.add(shieldMesh, torso);
+  enableShadows(root);
+  return { root, torso, head, leftArm, rightArm, leftLeg, rightLeg, shieldMesh, hitFlashMat };
+}
 function buildHeroRigById(id, fabricBump, ringColor) {
   switch (id) {
     case "stewie":
@@ -2372,439 +2755,84 @@ function buildHeroRigById(id, fabricBump, ringColor) {
       return buildChickenBossRig(fabricBump, ringColor);
     case "putin":
       return buildPutinHeroRig(fabricBump, ringColor);
+    case "uzi":
+      return buildUziHeroRig(fabricBump, ringColor);
+    case "pudge":
+      return buildPudgeHeroRig(fabricBump, ringColor);
+    case "invoker":
+      return buildInvokerHeroRig(fabricBump, ringColor);
+    case "pyro":
+      return buildPyroHeroRig(fabricBump, ringColor);
+    case "heavy":
+      return buildHeavyHeroRig(fabricBump, ringColor);
+    case "steve":
+      return buildSteveHeroRig(fabricBump, ringColor);
     case "peter":
     default:
       return buildPeterHeroRig(fabricBump, ringColor);
   }
 }
-function buildQuahogLandmarksAndTowers(scene) {
+function buildFlatSandboxArena(scene) {
   const towers = [];
   const torches = [];
   const spinners = [];
-  const yellowSiding = new THREE.MeshStandardMaterial({ color: 16707722, roughness: 0.75 });
-  const whiteTrim = new THREE.MeshStandardMaterial({ color: 16317180, roughness: 0.55 });
-  const roofSlate = new THREE.MeshStandardMaterial({ color: 3359061, roughness: 0.72 });
-  const brickMat = new THREE.MeshStandardMaterial({ color: 10033947, roughness: 0.82 });
-  const woodMat = new THREE.MeshStandardMaterial({ color: 7877903, roughness: 0.85 });
-  const glassGlow = new THREE.MeshStandardMaterial({
-    color: 16710083,
-    emissive: 16638023,
-    emissiveIntensity: 0.85
+  const steelMat = new THREE.MeshStandardMaterial({
+    color: 3359061,
+    roughness: 0.4,
+    metalness: 0.8
   });
-  const neonAmber = new THREE.MeshStandardMaterial({
+  const hazardMat = new THREE.MeshStandardMaterial({
     color: 16096779,
     emissive: 14251782,
-    emissiveIntensity: 1.45
+    emissiveIntensity: 0.45,
+    roughness: 0.5
   });
-  const neonCyan = new THREE.MeshStandardMaterial({
-    color: 3718648,
-    emissive: 165063,
-    emissiveIntensity: 1.4
-  });
-  const industrialSteel = new THREE.MeshStandardMaterial({
-    color: 3359061,
-    roughness: 0.38,
-    metalness: 0.75
-  });
-  const copperVat = new THREE.MeshStandardMaterial({
-    color: 11817737,
-    roughness: 0.25,
-    metalness: 0.88
-  });
-  const buildHouse = (x, z, rotY, wallMat, w = 2.2, h = 1.35, d = 1.6) => {
-    const g = new THREE.Group();
-    g.position.set(x, 0, z);
-    g.rotation.y = rotY;
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
-    body.position.y = h / 2;
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, 0.88, 4), roofSlate);
-    roof.rotation.y = Math.PI / 4;
-    roof.position.y = h + 0.44;
-    const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.85, 0.28), brickMat);
-    chimney.position.set(w * 0.28, h + 0.55, -d * 0.15);
-    const porch = new THREE.Mesh(new THREE.BoxGeometry(w * 0.65, 0.12, 0.45), whiteTrim);
-    porch.position.set(0, 0.06, d * 0.5 + 0.2);
-    const door = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.75, 0.08), woodMat);
-    door.position.set(0, 0.45, d * 0.5 + 0.01);
-    const win1 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.08), glassGlow);
-    win1.position.set(-w * 0.28, h * 0.58, d * 0.5 + 0.01);
-    const win2 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.08), glassGlow);
-    win2.position.set(w * 0.28, h * 0.58, d * 0.5 + 0.01);
-    const fenceL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, d * 1.15), whiteTrim);
-    fenceL.position.set(-w * 0.58, 0.18, 0);
-    const fenceR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, d * 1.15), whiteTrim);
-    fenceR.position.set(w * 0.58, 0.18, 0);
-    const mailPost = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 6), woodMat);
-    mailPost.position.set(w * 0.48, 0.275, d * 0.5 + 0.45);
-    const mailBox = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.26), industrialSteel);
-    mailBox.position.set(w * 0.48, 0.56, d * 0.5 + 0.45);
-    g.add(body, roof, chimney, porch, door, win1, win2, fenceL, fenceR, mailPost, mailBox);
-    enableShadows(g);
-    scene.add(g);
-    return g;
-  };
-  const buildCar = (x, z, rotY, bodyColor, isPolice = false) => {
-    const car = new THREE.Group();
-    car.position.set(x, 0, z);
-    car.rotation.y = rotY;
-    const paint = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.28, metalness: 0.55 });
-    const tireMat = new THREE.MeshStandardMaterial({ color: 988970, roughness: 0.85 });
-    const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.32, 1.55), paint);
-    chassis.position.y = 0.26;
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.28, 0.88), whiteTrim);
-    cabin.position.set(0, 0.52, -0.08);
-    const headlights = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.08, 0.06), glassGlow);
-    headlights.position.set(0, 0.28, 0.77);
-    const wheelPositions = [
-      [-0.42, 0.48],
-      [0.42, 0.48],
-      [-0.42, -0.48],
-      [0.42, -0.48]
-    ];
-    wheelPositions.forEach(([wx, wz]) => {
-      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.12, 12), tireMat);
-      w.rotation.z = Math.PI / 2;
-      w.position.set(wx, 0.15, wz);
-      car.add(w);
-    });
-    if (isPolice) {
-      const sirenRed = new THREE.Mesh(
-        new THREE.BoxGeometry(0.16, 0.08, 0.1),
-        new THREE.MeshBasicMaterial({ color: 15680580 })
-      );
-      sirenRed.position.set(-0.14, 0.7, -0.08);
-      const sirenBlue = new THREE.Mesh(
-        new THREE.BoxGeometry(0.16, 0.08, 0.1),
-        new THREE.MeshBasicMaterial({ color: 3900150 })
-      );
-      sirenBlue.position.set(0.14, 0.7, -0.08);
-      car.add(sirenRed, sirenBlue);
-    }
-    car.add(chassis, cabin, headlights);
-    enableShadows(car);
-    scene.add(car);
-  };
-  const buildLampOrBrazier = (x, z, faction, withPointLight = false) => {
-    const g = new THREE.Group();
-    g.position.set(x, 0, z);
-    if (faction === "radiant") {
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.07, 1.85, 8), industrialSteel);
-      pole.position.y = 0.925;
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.38), industrialSteel);
-      arm.position.set(0, 1.82, 0.16);
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), glassGlow);
-      bulb.position.set(0, 1.74, 0.32);
-      g.add(pole, arm, bulb);
-      if (withPointLight) {
-        const light = new THREE.PointLight(16707722, 2.4, 7.2, 1.5);
-        light.position.set(x, 1.75, z + 0.32);
-        scene.add(light);
-        torches.push({ light, flame: bulb, baseIntensity: 2.4, phase: x + z });
-      }
-    } else {
-      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.18, 0.45, 8), industrialSteel);
-      bowl.position.y = 0.225;
-      const fire = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), neonAmber);
-      fire.position.y = 0.56;
-      g.add(bowl, fire);
-      if (withPointLight) {
-        const light = new THREE.PointLight(16347926, 2.8, 7.6, 1.5);
-        light.position.set(x, 0.85, z);
-        scene.add(light);
-        torches.push({ light, flame: fire, baseIntensity: 2.8, phase: x - z });
-      }
-    }
-    enableShadows(g);
-    scene.add(g);
-  };
-  buildHouse(-13.8, 13.8, Math.PI / 4, yellowSiding, 2.8, 1.6, 2);
-  buildHouse(-15.6, 10, Math.PI / 2, new THREE.MeshStandardMaterial({ color: 16698835, roughness: 0.78 }), 2, 1.32, 1.5);
-  buildHouse(-10, 15.6, 0, new THREE.MeshStandardMaterial({ color: 12248829, roughness: 0.78 }), 2, 1.32, 1.5);
-  buildHouse(-15.6, 15.6, Math.PI / 4, new THREE.MeshStandardMaterial({ color: 14285213, roughness: 0.78 }), 1.9, 1.28, 1.5);
-  buildCar(-11.4, 13.4, -Math.PI / 4, 14427686, false);
-  buildCar(-8.8, 14.8, Math.PI / 2, 1976635, true);
-  buildCar(-14.6, 7.6, 0, 16436245, false);
-  const clamGroup = new THREE.Group();
-  clamGroup.position.set(1.8, 0, 11.4);
-  const clamBody = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.5, 2.1), brickMat);
-  clamBody.position.y = 0.75;
-  const clamRoof = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.25, 2.3), roofSlate);
-  clamRoof.position.y = 1.6;
-  const clamSign = new THREE.Mesh(new THREE.BoxGeometry(2, 0.46, 0.18), neonAmber);
-  clamSign.position.set(0, 1.95, 0.98);
-  const clamWindow = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.55, 0.08), glassGlow);
-  clamWindow.position.set(0, 0.72, 1.06);
-  clamGroup.add(clamBody, clamRoof, clamSign, clamWindow);
-  enableShadows(clamGroup);
-  scene.add(clamGroup);
-  const cityHall = new THREE.Group();
-  cityHall.position.set(-7.8, 0, -1.6);
-  const hallBase = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.55, 2.3), whiteTrim);
-  hallBase.position.y = 0.775;
-  const hallDome = new THREE.Mesh(
-    new THREE.SphereGeometry(0.9, 22, 18, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: 16436245, roughness: 0.22, metalness: 0.88 })
-  );
-  hallDome.position.y = 1.55;
-  for (let c = -1; c <= 1; c++) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.45, 10), whiteTrim);
-    col.position.set(c * 0.75, 0.725, 1.22);
-    cityHall.add(col);
-  }
-  cityHall.add(hallBase, hallDome);
-  enableShadows(cityHall);
-  scene.add(cityHall);
-  const highSchool = new THREE.Group();
-  highSchool.position.set(-10.8, 0, -9.8);
-  const schoolWing = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.45, 1.8), brickMat);
-  schoolWing.position.y = 0.725;
-  const clockTower = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.55, 0.9), whiteTrim);
-  clockTower.position.y = 1.275;
-  const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.08, 16), glassGlow);
-  clockFace.rotation.x = Math.PI / 2;
-  clockFace.position.set(0, 2.05, 0.46);
-  highSchool.add(schoolWing, clockTower, clockFace);
-  enableShadows(highSchool);
-  scene.add(highSchool);
-  const newsTower = new THREE.Group();
-  newsTower.position.set(6.8, 0, 2.2);
-  const studio = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.25, 1.9), industrialSteel);
-  studio.position.y = 0.625;
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.25, 3.8, 8), whiteTrim);
-  mast.position.y = 2.5;
-  const radarDish = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.35, 16, 1, true), neonCyan);
-  radarDish.position.set(0, 3.4, 0.25);
-  radarDish.rotation.x = Math.PI / 3;
-  spinners.push({ mesh: radarDish, speed: 1.6 });
-  const beacon = new THREE.Mesh(
-    new THREE.SphereGeometry(0.16, 12, 12),
-    new THREE.MeshBasicMaterial({ color: 15680580 })
-  );
-  beacon.position.y = 4.45;
-  newsTower.add(studio, mast, radarDish, beacon);
-  enableShadows(newsTower);
-  scene.add(newsTower);
-  const bridgeGroup = new THREE.Group();
-  bridgeGroup.rotation.y = Math.PI / 4;
-  const railMat = new THREE.MeshStandardMaterial({ color: 9584654, roughness: 0.75 });
-  const rail1 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.28, 0.14), railMat);
-  rail1.position.set(0, 0.16, 0.95);
-  const rail2 = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.28, 0.14), railMat);
-  rail2.position.set(0, 0.16, -0.95);
-  bridgeGroup.add(rail1, rail2);
-  enableShadows(bridgeGroup);
-  scene.add(bridgeGroup);
-  const buildRuneAltar = (rx, rz, color) => {
-    const altar = new THREE.Group();
-    altar.position.set(rx, 0, rz);
-    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.6, 0.22, 8), industrialSteel);
-    ped.position.y = 0.11;
-    const runeGem = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.26, 0),
-      new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.4 })
-    );
-    runeGem.position.y = 0.62;
-    spinners.push({ mesh: runeGem, speed: 2.2 });
-    altar.add(ped, runeGem);
-    enableShadows(altar);
-    scene.add(altar);
-  };
-  buildRuneAltar(-5.6, -5.6, 3718648);
-  buildRuneAltar(5.6, 5.6, 16436245);
-  const brewery = new THREE.Group();
-  brewery.position.set(13.8, 0, -13.8);
-  brewery.rotation.y = -Math.PI * 0.75;
-  const factoryHall = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2, 2.4), brickMat);
-  factoryHall.position.y = 1;
-  const smokeStack1 = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.36, 3.6, 14), industrialSteel);
-  smokeStack1.position.set(-1.15, 1.8, -0.5);
-  const smokeStack2 = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.36, 3.6, 14), industrialSteel);
-  smokeStack2.position.set(1.15, 1.8, -0.5);
-  const vat1 = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 1.7, 18), copperVat);
-  vat1.position.set(-0.85, 0.85, 1.45);
-  const vat2 = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 1.7, 18), copperVat);
-  vat2.position.set(0.85, 0.85, 1.45);
-  const brewNeon = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.42, 0.16), neonAmber);
-  brewNeon.position.set(0, 2.15, 1.22);
-  brewery.add(factoryHall, smokeStack1, smokeStack2, vat1, vat2, brewNeon);
-  enableShadows(brewery);
-  scene.add(brewery);
-  buildLampOrBrazier(-9.2, 9.2, "radiant", true);
-  buildLampOrBrazier(-4.8, 4.8, "radiant", true);
-  buildLampOrBrazier(-13.2, 5.2, "radiant", false);
-  buildLampOrBrazier(-5.2, 13.2, "radiant", false);
-  buildLampOrBrazier(9.2, -9.2, "dire", true);
-  buildLampOrBrazier(4.8, -4.8, "dire", true);
-  buildLampOrBrazier(13.2, -5.2, "dire", false);
-  buildLampOrBrazier(5.2, -13.2, "dire", false);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 6044193, roughness: 0.9 });
-  const radiantFoliage = new THREE.MeshStandardMaterial({ color: 1483594, roughness: 0.8 });
-  const radiantBright = new THREE.MeshStandardMaterial({ color: 2278750, roughness: 0.78 });
-  const direFoliage = new THREE.MeshStandardMaterial({ color: 4153874, roughness: 0.85 });
-  const direDeadWood = new THREE.MeshStandardMaterial({ color: 4144966, roughness: 0.88 });
-  const rockMat = new THREE.MeshStandardMaterial({ color: 6583435, roughness: 0.85 });
-  const treeCoords = [
-    [-8.5, 1.8],
-    [-6.5, 3.2],
-    [-10.2, 6.2],
-    [-5.8, 10.5],
-    [-2.2, 7.8],
-    [-11.8, -1.8],
-    [-9.5, -5.8],
-    [-6.2, -8.5],
-    [-2.5, -11.5],
-    [1.8, 8.2],
-    [6.5, 10.8],
-    [10.8, 8.5],
-    [11.2, 1.8],
-    [8.2, -1.8],
-    [9.8, -6.5],
-    [6.5, -10.8],
-    [2.2, -7.8],
-    [-12.2, 8.8],
-    [-8.2, 12.2],
-    [-12.2, -5.5],
-    [-5.5, -12.2],
-    [8.2, -12.2],
-    [12.2, -8.2],
-    [12.2, 5.5],
-    [5.5, 12.2]
+  const wallConfigs = [
+    [0, -MAP_HALF, MAP_HALF * 2, 0.5],
+    [0, MAP_HALF, MAP_HALF * 2, 0.5],
+    [-MAP_HALF, 0, 0.5, MAP_HALF * 2],
+    [MAP_HALF, 0, 0.5, MAP_HALF * 2]
   ];
-  treeCoords.forEach(([tx, tz], i) => {
-    const tree = new THREE.Group();
-    const scale = 0.82 + i % 4 * 0.18;
-    tree.position.set(tx, 0, tz);
-    tree.scale.setScalar(scale);
-    const isDire = tx - tz > 0;
-    const trunk = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.11, 0.17, 0.8, 8),
-      isDire ? direDeadWood : trunkMat
-    );
-    trunk.position.y = 0.4;
-    if (i % 3 === 0 && !isDire) {
-      const canopy1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.68, 1), radiantBright);
-      canopy1.position.y = 1.25;
-      const canopy2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.46, 1), radiantFoliage);
-      canopy2.position.set(0.28, 1.55, 0.15);
-      tree.add(trunk, canopy1, canopy2);
-    } else {
-      const crown1 = new THREE.Mesh(
-        new THREE.ConeGeometry(0.7, 1.28, 8),
-        isDire ? direFoliage : radiantFoliage
-      );
-      crown1.position.y = 1.18;
-      const crown2 = new THREE.Mesh(
-        new THREE.ConeGeometry(0.52, 1.02, 8),
-        isDire ? direFoliage : radiantBright
-      );
-      crown2.position.y = 1.78;
-      tree.add(trunk, crown1, crown2);
-    }
-    enableShadows(tree);
-    scene.add(tree);
-    if (i % 2 === 0) {
-      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.26 + i % 3 * 0.08, 0), rockMat);
-      rock.position.set(tx + 0.55, 0.14, tz + 0.42);
-      rock.scale.set(1.2, 0.75, 1);
-      rock.castShadow = true;
-      rock.receiveShadow = true;
-      scene.add(rock);
-    }
+  wallConfigs.forEach(([wx, wz, w, d]) => {
+    const barrier = new THREE.Mesh(new THREE.BoxGeometry(w, 0.65, d), steelMat);
+    barrier.position.set(wx, 0.325, wz);
+    barrier.receiveShadow = true;
+    barrier.castShadow = true;
+    scene.add(barrier);
   });
-  const buildTower = (x, z, faction, lane, tier) => {
-    const isRadiant = faction === "radiant";
-    const isAncient = lane === "ancient";
-    const group = new THREE.Group();
-    group.position.set(x, 0, z);
-    const stoneMat = new THREE.MeshStandardMaterial({
-      color: isRadiant ? 13358561 : 4144966,
-      roughness: 0.65,
-      metalness: 0.2
-    });
-    const trimMat = new THREE.MeshStandardMaterial({
-      color: isRadiant ? 165063 : 14427686,
-      roughness: 0.35,
-      metalness: 0.5
-    });
-    const crystalMat = new THREE.MeshStandardMaterial({
-      color: isRadiant ? 3718648 : 16347926,
-      emissive: isRadiant ? 959977 : 15357964,
-      emissiveIntensity: 1.1,
-      roughness: 0.2
-    });
-    const hScale = isAncient ? 1.45 : 1;
-    const plinth = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.58 * hScale, 0.74 * hScale, 0.45, 8),
-      stoneMat
+  const corners = [
+    [-21, -21, 3718648],
+    [21, -21, 16347926],
+    [-21, 21, 2278750],
+    [21, 21, 11032055]
+  ];
+  corners.forEach(([cx, cz, col]) => {
+    const pylon = new THREE.Group();
+    pylon.position.set(cx, 0, cz);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 0.6, 8), steelMat);
+    base.position.y = 0.3;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.16, 8), hazardMat);
+    band.position.y = 0.65;
+    const gem = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.32, 0),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.4 })
     );
-    plinth.position.y = 0.225;
-    const column = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.36 * hScale, 0.48 * hScale, 1.45 * hScale, 8),
-      stoneMat
-    );
-    column.position.y = 1.15 * hScale;
-    const crown = new THREE.Mesh(
-      new THREE.TorusGeometry(0.45 * hScale, 0.08, 8, 16),
-      trimMat
-    );
-    crown.rotation.x = Math.PI / 2;
-    crown.position.y = 1.9 * hScale;
-    const crystal = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.34 * hScale, 0),
-      crystalMat
-    );
-    crystal.position.y = 2.42 * hScale;
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(2.35, 2.45, 40),
-      new THREE.MeshBasicMaterial({
-        color: isRadiant ? 3718648 : 15680580,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.26
-      })
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.03;
-    group.add(plinth, column, crown, crystal, ring);
-    enableShadows(group);
-    scene.add(group);
-    towers.push({
-      group,
-      crystal,
-      ring,
-      faction,
-      lane,
-      tier,
-      pos: new THREE.Vector3(x, 0, z),
-      hp: isAncient ? 250 : 120,
-      maxHp: isAncient ? 250 : 120,
-      cooldown: Math.random() * 1.2
-    });
-  };
-  buildTower(-11.2, 11.2, "radiant", "ancient", 4);
-  buildTower(-14.2, 3.5, "radiant", "top", 1);
-  buildTower(-14.2, -4.8, "radiant", "top", 2);
-  buildTower(-7.4, 7.4, "radiant", "mid", 2);
-  buildTower(-3.6, 3.6, "radiant", "mid", 1);
-  buildTower(-4.2, 14.2, "radiant", "bot", 2);
-  buildTower(4.8, 14.2, "radiant", "bot", 1);
-  buildTower(11.2, -11.2, "dire", "ancient", 4);
-  buildTower(-4.8, -14.2, "dire", "top", 1);
-  buildTower(4.2, -14.2, "dire", "top", 2);
-  buildTower(7.4, -7.4, "dire", "mid", 2);
-  buildTower(3.6, -3.6, "dire", "mid", 1);
-  buildTower(14.2, 4.8, "dire", "bot", 1);
-  buildTower(14.2, -3.5, "dire", "bot", 2);
+    gem.position.y = 1.25;
+    spinners.push({ mesh: gem, speed: 1.8 });
+    pylon.add(base, band, gem);
+    enableShadows(pylon);
+    scene.add(pylon);
+  });
   return { towers, torches, spinners };
 }
 function buildCreepMesh(faction) {
   const g = new THREE.Group();
   const bodyMat = new THREE.MeshStandardMaterial({
-    color: faction === "radiant" ? 1483594 : 14427686,
+    color: 14427686,
     roughness: 0.65
   });
   const helmMat = new THREE.MeshStandardMaterial({
-    color: faction === "radiant" ? 12248829 : 16707722,
+    color: 16707722,
     roughness: 0.35,
     metalness: 0.5
   });
@@ -3077,10 +3105,15 @@ function Widget() {
   const [remoteHeroId, setRemoteHeroId] = useState("chicken");
   const [remoteHp, setRemoteHp] = useState(125);
   const [remoteMaxHp, setRemoteMaxHp] = useState(125);
+  const [remote3HeroId, setRemote3HeroId] = useState("uzi");
+  const [remote3Hp, setRemote3Hp] = useState(105);
+  const [connectedPeersCount, setConnectedPeersCount] = useState(0);
   const [copiedCode, setCopiedCode] = useState(false);
   const [htmlDownloadStatus, setHtmlDownloadStatus] = useState("idle");
+  const localPeerUidRef = useRef(`p_${Math.random().toString(36).slice(2, 9)}`);
   const peerInstanceRef = useRef(null);
   const peerConnRef = useRef(null);
+  const hostConnsRef = useRef(/* @__PURE__ */ new Map());
   const rawRtcPcRef = useRef(null);
   const rawRtcDcRef = useRef(null);
   const serverIndexRef = useRef(0);
@@ -3090,6 +3123,8 @@ function Widget() {
   peerStatusRef.current = peerStatus;
   const remoteHeroIdRef = useRef(remoteHeroId);
   remoteHeroIdRef.current = remoteHeroId;
+  const remote3HeroIdRef = useRef(remote3HeroId);
+  remote3HeroIdRef.current = remote3HeroId;
   const isPlayingRef = useRef(isPlaying);
   isPlayingRef.current = isPlaying;
   const selectedHeroRef = useRef(selectedHero);
@@ -3124,6 +3159,10 @@ function Widget() {
     enemyAiCooldown: 1.1,
     enemyHitTimer: 0,
     enemyStunTimer: 0,
+    player3Pos: new THREE.Vector3(0, 0, 3.8),
+    player3RotY: Math.PI,
+    player3Hp: 105,
+    player3Active: false,
     speedBuffTimer: 0,
     speedBuffMult: 1,
     kills: 0,
@@ -3141,7 +3180,9 @@ function Widget() {
     fabricBump: null,
     peterRig: null,
     enemyRig: null,
+    player3Rig: null,
     extraEnemies: [],
+    sandboxProps: [],
     towers: [],
     torches: [],
     spinners: [],
@@ -3259,11 +3300,40 @@ function Widget() {
     setRemoteMaxHp(cfg.maxHp);
     setRemoteHp(cfg.maxHp);
   }, []);
+  const swapPlayer3Hero = useCallback((heroId) => {
+    const { scene, fabricBump, player3Rig } = sceneObjectsRef.current;
+    if (!scene || !fabricBump) return;
+    const cfg = HERO_ROSTER.find((h) => h.id === heroId) || HERO_ROSTER[7];
+    if (player3Rig) {
+      scene.remove(player3Rig.root);
+    }
+    const newRig = buildHeroRigById(cfg.id, fabricBump, 3718648);
+    newRig.root.scale.setScalar(cfg.scale);
+    newRig.root.position.copy(gameStateRef.current.player3Pos);
+    newRig.root.visible = true;
+    scene.add(newRig.root);
+    sceneObjectsRef.current.player3Rig = newRig;
+    gameStateRef.current.player3Active = true;
+    setRemote3HeroId(cfg.id);
+    setRemote3Hp(cfg.maxHp);
+  }, []);
   const sendNetPacket = useCallback((pkt) => {
+    const enriched = { ...pkt, senderId: localPeerUidRef.current };
+    if (hostConnsRef.current.size > 0) {
+      hostConnsRef.current.forEach((entry) => {
+        if (entry.conn && entry.conn.open) {
+          try {
+            entry.conn.send(enriched);
+          } catch {
+          }
+        }
+      });
+      return;
+    }
     const conn = peerConnRef.current;
     if (conn && conn.open) {
       try {
-        conn.send(pkt);
+        conn.send(enriched);
         return;
       } catch {
       }
@@ -3271,7 +3341,7 @@ function Widget() {
     const dc = rawRtcDcRef.current;
     if (dc && dc.readyState === "open") {
       try {
-        dc.send(JSON.stringify(pkt));
+        dc.send(JSON.stringify(enriched));
       } catch {
       }
     }
@@ -3293,8 +3363,8 @@ function Widget() {
             gs.enemyStunTimer = Math.max(gs.enemyStunTimer, stunDuration);
           }
           if (knockback !== 0) {
-            gs.enemyPos.x = THREE.MathUtils.clamp(gs.enemyPos.x + dx / d * knockback, -16, 16);
-            gs.enemyPos.z = THREE.MathUtils.clamp(gs.enemyPos.z + dz / d * knockback, -16, 16);
+            gs.enemyPos.x = THREE.MathUtils.clamp(gs.enemyPos.x + dx / d * knockback, -21, 21);
+            gs.enemyPos.z = THREE.MathUtils.clamp(gs.enemyPos.z + dz / d * knockback, -21, 21);
           }
           spawnHitParticles(gs.enemyPos, 12, colors, 1.15);
           spawnFloatingText(
@@ -3323,8 +3393,8 @@ function Widget() {
             ex.stunTimer = Math.max(ex.stunTimer || 0, stunDuration);
           }
           if (knockback !== 0) {
-            ex.pos.x = THREE.MathUtils.clamp(ex.pos.x + dx / d * knockback, -16, 16);
-            ex.pos.z = THREE.MathUtils.clamp(ex.pos.z + dz / d * knockback, -16, 16);
+            ex.pos.x = THREE.MathUtils.clamp(ex.pos.x + dx / d * knockback, -21, 21);
+            ex.pos.z = THREE.MathUtils.clamp(ex.pos.z + dz / d * knockback, -21, 21);
           }
           spawnHitParticles(ex.pos, 10, colors, 1);
           spawnFloatingText(
@@ -3459,8 +3529,8 @@ function Widget() {
           spawnHitParticles(gs.peterPos, 14, [4906624, 16096779], 0.95);
         } else if (cfg.id === "stewie") {
           gs.peterPos.addScaledVector(forwardVec, 2.8);
-          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -15.5, 15.5);
-          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -15.5, 15.5);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
           applyAreaOrDirectDamage(
             gs.peterPos,
             2.3,
@@ -3481,8 +3551,8 @@ function Widget() {
           spawnHitParticles(gs.peterPos, 14, [3718648, 4906624, 16777215], 1);
         } else if (cfg.id === "quagmire") {
           gs.peterPos.addScaledVector(forwardVec, 2.4);
-          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -15.5, 15.5);
-          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -15.5, 15.5);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
           gs.speedBuffTimer = 3.5;
           gs.speedBuffMult = 1.45;
           spawnFloatingText(gs.peterPos, "ФОРСАЖ ПИЛОТА!", "#f59e0b");
@@ -3503,6 +3573,51 @@ function Widget() {
           spawnZone(gs.peterPos, 2.5, 3.6, 0.6, 8, -0.4, 0.7, 16436245, "feather_storm");
           spawnFloatingText(gs.peterPos, "ВИХРЬ ПЕРЬЕВ!", "#facc15");
           spawnHitParticles(gs.peterPos, 16, [16436245, 16347926], 1.05);
+        } else if (cfg.id === "uzi") {
+          gs.peterPos.addScaledVector(forwardVec, 2.6);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
+          gs.speedBuffTimer = 3.2;
+          gs.speedBuffMult = 1.4;
+          spawnFloatingText(gs.peterPos, "КРЫЛЬЯ ДРОНА!", "#c084fc");
+          spawnHitParticles(gs.peterPos, 16, [12616956, 4906624], 1.1);
+        } else if (cfg.id === "pudge") {
+          spawnZone(gs.peterPos, 2.8, 3.8, 0.55, 10, 0, 0.55, 8702998, "feather_storm");
+          spawnFloatingText(gs.peterPos, "ОБЛАКО ГНИЛИ (ROT)!", "#84cc16");
+          spawnHitParticles(gs.peterPos, 18, [8702998, 4153874], 1);
+        } else if (cfg.id === "invoker") {
+          applyAreaOrDirectDamage(
+            gs.peterPos,
+            3,
+            16,
+            0.4,
+            [15235577, 3718648, 16777215],
+            "#e879f9",
+            0.9
+          );
+          gs.stamina = Math.min(100, gs.stamina + 25);
+          spawnFloatingText(gs.peterPos, "EMP +25 МАНЫ!", "#e879f9");
+        } else if (cfg.id === "pyro") {
+          applyAreaOrDirectDamage(
+            gs.peterPos,
+            3.1,
+            12,
+            2.4,
+            [16347926, 3718648, 16777215],
+            "#fb923c",
+            0.6
+          );
+          spawnFloatingText(gs.peterPos, "СЖАТЫЙ ВОЗДУХ!", "#fb923c");
+        } else if (cfg.id === "heavy") {
+          gs.peterHp = Math.min(gs.peterMaxHp, gs.peterHp + 32);
+          spawnFloatingText(gs.peterPos, "+32 HP БУТЕРБРОД!", "#4ade80");
+          spawnHitParticles(gs.peterPos, 16, [4906624, 16436245], 0.95);
+        } else if (cfg.id === "steve") {
+          gs.peterHp = Math.min(gs.peterMaxHp, gs.peterHp + 25);
+          gs.speedBuffTimer = 3.5;
+          gs.speedBuffMult = 1.35;
+          spawnFloatingText(gs.peterPos, "+25 HP ЗОЛОТОЕ ЯБЛОКО!", "#facc15");
+          spawnHitParticles(gs.peterPos, 18, [16436245, 2282478], 1.05);
         }
         return;
       }
@@ -3699,8 +3814,8 @@ function Widget() {
         if (type === "jab") {
           gs.lastActionProcessed = true;
           gs.peterPos.addScaledVector(forwardVec, 1.45);
-          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -15.5, 15.5);
-          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -15.5, 15.5);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
           applyAreaOrDirectDamage(
             gs.peterPos,
             1.9,
@@ -3750,8 +3865,8 @@ function Widget() {
           dir.normalize();
           const startPos = gs.peterPos.clone().addScaledVector(dir, -1.2);
           const endPos = gs.peterPos.clone().addScaledVector(dir, 7.2);
-          endPos.x = THREE.MathUtils.clamp(endPos.x, -16, 16);
-          endPos.z = THREE.MathUtils.clamp(endPos.z, -16, 16);
+          endPos.x = THREE.MathUtils.clamp(endPos.x, -21, 21);
+          endPos.z = THREE.MathUtils.clamp(endPos.z, -21, 21);
           prius.position.copy(startPos);
           prius.lookAt(endPos);
           scene.add(prius);
@@ -3785,8 +3900,8 @@ function Widget() {
           gs.lastActionProcessed = true;
           const midPos = gs.peterPos.clone().addScaledVector(forwardVec, 1.3);
           gs.peterPos.addScaledVector(forwardVec, 2.7);
-          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -15.5, 15.5);
-          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -15.5, 15.5);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
           applyAreaOrDirectDamage(midPos, 2.2, 18, 0.5, [16096779, 16777215], "#fbbf24");
           applyAreaOrDirectDamage(gs.peterPos, 2.2, 18, 0.7, [16096779, 16707722], "#fbbf24");
           spawnFloatingText(gs.peterPos, "ВОЗДУШНЫЙ ТАРАН!", "#fbbf24");
@@ -3845,8 +3960,8 @@ function Widget() {
         if (type === "belly") {
           gs.lastActionProcessed = true;
           gs.peterPos.addScaledVector(forwardVec, 2.9);
-          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -15.5, 15.5);
-          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -15.5, 15.5);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
           applyAreaOrDirectDamage(
             gs.peterPos,
             2.4,
@@ -3930,8 +4045,8 @@ function Widget() {
         if (type === "super") {
           gs.lastActionProcessed = true;
           gs.peterPos.addScaledVector(forwardVec, 2.7);
-          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -15.5, 15.5);
-          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -15.5, 15.5);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
           applyAreaOrDirectDamage(
             gs.peterPos,
             3.3,
@@ -3943,6 +4058,361 @@ function Widget() {
           );
           spawnFloatingText(gs.peterPos, "ОГНЕННЫЙ МЕТЕОР!", "#f97316");
           spawnHitParticles(gs.peterPos, 26, [16436245, 16347926, 15680580], 1.4);
+          return;
+        }
+      }
+      if (cfg.id === "uzi" && scene) {
+        if (type === "jab") {
+          gs.lastActionProcessed = true;
+          const orb = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.2, 0),
+            new THREE.MeshBasicMaterial({ color: 12616956 })
+          );
+          const startPos = gs.peterPos.clone().add(new THREE.Vector3(0, 0.85, 0));
+          const endPos = nearestTarget.clone().add(new THREE.Vector3(0, 0.8, 0));
+          orb.position.copy(startPos);
+          scene.add(orb);
+          projectiles.push({
+            mesh: orb,
+            start: startPos,
+            target: endPos,
+            progress: 0,
+            speed: 4.6,
+            color: 12616956,
+            kind: "bolt",
+            damage: 21,
+            aoeRadius: 1.7,
+            stunDuration: 0.45
+          });
+          spawnFloatingText(gs.peterPos, "ABSOLUTE SOLVER!", "#c084fc");
+          return;
+        }
+        if (type === "belly") {
+          gs.lastActionProcessed = true;
+          gs.peterPos.addScaledVector(forwardVec, 2.4);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
+          applyAreaOrDirectDamage(
+            gs.peterPos,
+            2.4,
+            33,
+            1.1,
+            [12616956, 15680580, 16777215],
+            "#e879f9",
+            0.65
+          );
+          spawnFloatingText(gs.peterPos, "УКУС ХВОСТА!", "#e879f9");
+          return;
+        }
+        if (type === "super") {
+          gs.lastActionProcessed = true;
+          for (let step = 1; step <= 4; step++) {
+            const beamPt = gs.peterPos.clone().addScaledVector(forwardVec, step * 1.8);
+            spawnHitParticles(beamPt, 10, [4906624, 12616956, 16777215], 1.25);
+            applyAreaOrDirectDamage(
+              beamPt,
+              2.1,
+              22,
+              0.8,
+              [4906624, 12616956, 16777215],
+              "#4ade80",
+              0.8
+            );
+          }
+          spawnFloatingText(gs.peterPos, "РЕЛЬСОТРОН ЗАЛП!", "#4ade80");
+          return;
+        }
+      }
+      if (cfg.id === "pudge" && scene) {
+        if (type === "jab") {
+          gs.lastActionProcessed = true;
+          const hookMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(0.24, 0.05, 8, 16, Math.PI * 1.5),
+            new THREE.MeshBasicMaterial({ color: 8702998 })
+          );
+          const startPos = gs.peterPos.clone().add(new THREE.Vector3(0, 0.85, 0));
+          const endPos = nearestTarget.clone().add(new THREE.Vector3(0, 0.75, 0));
+          hookMesh.position.copy(startPos);
+          scene.add(hookMesh);
+          projectiles.push({
+            mesh: hookMesh,
+            start: startPos,
+            target: endPos,
+            progress: 0,
+            speed: 4.5,
+            color: 8702998,
+            kind: "bolt",
+            damage: 26,
+            aoeRadius: 1.8,
+            stunDuration: 0.7
+          });
+          if (gs.enemyHp > 0 && gs.peterPos.distanceTo(gs.enemyPos) < 9.5) {
+            gs.enemyPos.lerp(gs.peterPos.clone().addScaledVector(forwardVec, 1.35), 0.72);
+          }
+          spawnFloatingText(gs.peterPos, "FRESH MEAT HOOK!", "#84cc16");
+          return;
+        }
+        if (type === "belly") {
+          gs.lastActionProcessed = true;
+          const hitPos = gs.peterPos.clone().addScaledVector(forwardVec, 1.45);
+          applyAreaOrDirectDamage(hitPos, 2.5, 34, 1, [8702998, 15680580, 16777215], "#a3e635");
+          spawnFloatingText(gs.peterPos, "УДАР ТЕСАКОМ!", "#a3e635");
+          return;
+        }
+        if (type === "super") {
+          gs.lastActionProcessed = true;
+          const hitPos = gs.peterPos.clone().addScaledVector(forwardVec, 1.5);
+          const didHit = applyAreaOrDirectDamage(
+            hitPos,
+            2.9,
+            58,
+            0.3,
+            [8702998, 14427686, 16777215],
+            "#84cc16",
+            1.35
+          );
+          if (didHit) {
+            gs.peterHp = Math.min(gs.peterMaxHp, gs.peterHp + 35);
+            spawnFloatingText(gs.peterPos, "DISMEMBER +35 HP!", "#4ade80");
+          } else {
+            spawnFloatingText(gs.peterPos, "DISMEMBER!", "#84cc16");
+          }
+          return;
+        }
+      }
+      if (cfg.id === "invoker" && scene) {
+        if (type === "jab") {
+          gs.lastActionProcessed = true;
+          const iceBolt = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.18, 0),
+            new THREE.MeshBasicMaterial({ color: 3718648 })
+          );
+          const startPos = gs.peterPos.clone().add(new THREE.Vector3(0, 0.95, 0));
+          const endPos = nearestTarget.clone().add(new THREE.Vector3(0, 0.75, 0));
+          iceBolt.position.copy(startPos);
+          scene.add(iceBolt);
+          projectiles.push({
+            mesh: iceBolt,
+            start: startPos,
+            target: endPos,
+            progress: 0,
+            speed: 4.5,
+            color: 3718648,
+            kind: "bolt",
+            damage: 20,
+            aoeRadius: 1.7,
+            stunDuration: 0.9
+          });
+          spawnFloatingText(gs.peterPos, "COLD SNAP!", "#38bdf8");
+          return;
+        }
+        if (type === "belly") {
+          gs.lastActionProcessed = true;
+          const sunBeam = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.45, 0.55, 9.5, 16),
+            new THREE.MeshBasicMaterial({ color: 16347926, transparent: true, opacity: 0.85 })
+          );
+          const startPos = nearestTarget.clone().add(new THREE.Vector3(0, 7.5, 0));
+          const endPos = nearestTarget.clone().add(new THREE.Vector3(0, 0.2, 0));
+          sunBeam.position.copy(startPos);
+          scene.add(sunBeam);
+          projectiles.push({
+            mesh: sunBeam,
+            start: startPos,
+            target: endPos,
+            progress: 0,
+            speed: 3.4,
+            color: 16347926,
+            kind: "orb_laser",
+            damage: 38,
+            aoeRadius: 2.5
+          });
+          spawnFloatingText(gs.peterPos, "SUN STRIKE!", "#fb923c");
+          return;
+        }
+        if (type === "super") {
+          gs.lastActionProcessed = true;
+          const meteor = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(0.55, 1),
+            new THREE.MeshStandardMaterial({ color: 16347926, emissive: 14427686, emissiveIntensity: 1.4 })
+          );
+          const startPos = nearestTarget.clone().add(new THREE.Vector3(-2.5, 8.5, -2.5));
+          const endPos = nearestTarget.clone().add(new THREE.Vector3(0, 0.3, 0));
+          meteor.position.copy(startPos);
+          scene.add(meteor);
+          projectiles.push({
+            mesh: meteor,
+            start: startPos,
+            target: endPos,
+            progress: 0,
+            speed: 2.4,
+            color: 16347926,
+            kind: "grenade",
+            arcHeight: 1.5,
+            damage: 64,
+            aoeRadius: 3.4,
+            stunDuration: 1
+          });
+          spawnFloatingText(gs.peterPos, "CHAOS METEOR!", "#f97316");
+          return;
+        }
+      }
+      if (cfg.id === "pyro" && scene) {
+        if (type === "jab") {
+          gs.lastActionProcessed = true;
+          const hitPos = gs.peterPos.clone().addScaledVector(forwardVec, 1.5);
+          applyAreaOrDirectDamage(hitPos, 2.2, 22, 0.4, [16347926, 15680580, 16436245], "#fb923c");
+          spawnHitParticles(hitPos, 18, [16347926, 15680580, 16436245], 1.15);
+          spawnFloatingText(gs.peterPos, "МММФ-ОГНЕМЁТ!", "#fb923c");
+          return;
+        }
+        if (type === "belly") {
+          gs.lastActionProcessed = true;
+          const flare = new THREE.Mesh(
+            new THREE.SphereGeometry(0.18, 10, 10),
+            new THREE.MeshBasicMaterial({ color: 15680580 })
+          );
+          const startPos = gs.peterPos.clone().add(new THREE.Vector3(0, 0.85, 0));
+          const endPos = nearestTarget.clone().add(new THREE.Vector3(0, 0.75, 0));
+          flare.position.copy(startPos);
+          scene.add(flare);
+          projectiles.push({
+            mesh: flare,
+            start: startPos,
+            target: endPos,
+            progress: 0,
+            speed: 4.4,
+            color: 15680580,
+            kind: "missile",
+            arcHeight: 0.6,
+            damage: 34,
+            aoeRadius: 2.1
+          });
+          spawnFloatingText(gs.peterPos, "РАКЕТНИЦА КРИТ!", "#ef4444");
+          return;
+        }
+        if (type === "super") {
+          gs.lastActionProcessed = true;
+          spawnZone(gs.peterPos, 3.6, 3.5, 0.5, 14, -0.5, 0.7, 16347926, "feather_storm");
+          applyAreaOrDirectDamage(gs.peterPos, 3.6, 35, 1.2, [16347926, 15680580, 16436245], "#f97316");
+          spawnFloatingText(gs.peterPos, "ОГНЕННЫЙ АРМАГЕДДОН!", "#f97316");
+          return;
+        }
+      }
+      if (cfg.id === "heavy" && scene) {
+        if (type === "jab") {
+          gs.lastActionProcessed = true;
+          for (let b = 0; b < 4; b++) {
+            const bullet = new THREE.Mesh(
+              new THREE.SphereGeometry(0.11, 8, 8),
+              new THREE.MeshBasicMaterial({ color: 16436245 })
+            );
+            const spread = (b - 1.5) * 0.28;
+            const startPos = gs.peterPos.clone().add(new THREE.Vector3(0, 0.85, 0));
+            const endPos = nearestTarget.clone().add(new THREE.Vector3(spread, 0.7, spread * 0.3));
+            bullet.position.copy(startPos);
+            scene.add(bullet);
+            projectiles.push({
+              mesh: bullet,
+              start: startPos,
+              target: endPos,
+              progress: 0,
+              speed: 5.2 - b * 0.25,
+              color: 16436245,
+              kind: "bolt",
+              damage: 7,
+              aoeRadius: 1.4
+            });
+          }
+          spawnFloatingText(gs.peterPos, "ЯТА-ТА-ТА-ТА!", "#facc15");
+          return;
+        }
+        if (type === "belly") {
+          gs.lastActionProcessed = true;
+          const hitPos = gs.peterPos.clone().addScaledVector(forwardVec, 1.35);
+          applyAreaOrDirectDamage(hitPos, 2.3, 32, 1.5, [14427686, 16436245, 16777215], "#f87171", 0.6);
+          spawnFloatingText(gs.peterPos, "ХУК ХЭВИ!", "#f87171");
+          return;
+        }
+        if (type === "super") {
+          gs.lastActionProcessed = true;
+          gs.peterHp = Math.min(gs.peterMaxHp, gs.peterHp + 25);
+          for (let b = 0; b < 7; b++) {
+            const bullet = new THREE.Mesh(
+              new THREE.SphereGeometry(0.14, 8, 8),
+              new THREE.MeshBasicMaterial({ color: 15680580 })
+            );
+            const spread = (b - 3) * 0.34;
+            const startPos = gs.peterPos.clone().add(new THREE.Vector3(spread * 0.3, 0.9, 0));
+            const endPos = nearestTarget.clone().add(new THREE.Vector3(spread, 0.75, spread * 0.35));
+            bullet.position.copy(startPos);
+            scene.add(bullet);
+            projectiles.push({
+              mesh: bullet,
+              start: startPos,
+              target: endPos,
+              progress: 0,
+              speed: 5 - b * 0.18,
+              color: 15680580,
+              kind: "bolt",
+              damage: 10,
+              aoeRadius: 1.7
+            });
+          }
+          spawnFloatingText(gs.peterPos, "УБЕР-ЗАРЯД! +25 HP", "#ef4444");
+          return;
+        }
+      }
+      if (cfg.id === "steve" && scene) {
+        if (type === "jab") {
+          gs.lastActionProcessed = true;
+          const hitPos = gs.peterPos.clone().addScaledVector(forwardVec, 1.35);
+          applyAreaOrDirectDamage(hitPos, 2.1, 22, 0.85, [2282478, 16777215], "#22d3ee");
+          spawnFloatingText(gs.peterPos, "АЛМАЗНЫЙ КРИТ!", "#22d3ee");
+          return;
+        }
+        if (type === "belly") {
+          gs.lastActionProcessed = true;
+          const tnt = new THREE.Mesh(
+            new THREE.BoxGeometry(0.36, 0.36, 0.36),
+            new THREE.MeshStandardMaterial({ color: 14427686, emissive: 10033947, emissiveIntensity: 0.7 })
+          );
+          const startPos = gs.peterPos.clone().add(new THREE.Vector3(0, 0.9, 0));
+          const endPos = nearestTarget.clone().add(new THREE.Vector3(0, 0.25, 0));
+          tnt.position.copy(startPos);
+          scene.add(tnt);
+          projectiles.push({
+            mesh: tnt,
+            start: startPos,
+            target: endPos,
+            progress: 0,
+            speed: 2.5,
+            color: 14427686,
+            kind: "grenade",
+            arcHeight: 2.3,
+            damage: 38,
+            aoeRadius: 2.9,
+            stunDuration: 0.65
+          });
+          spawnFloatingText(gs.peterPos, "БЛОК TNT!", "#ef4444");
+          return;
+        }
+        if (type === "super") {
+          gs.lastActionProcessed = true;
+          gs.peterPos.copy(nearestTarget).addScaledVector(forwardVec, -0.8);
+          gs.peterPos.x = THREE.MathUtils.clamp(gs.peterPos.x, -21, 21);
+          gs.peterPos.z = THREE.MathUtils.clamp(gs.peterPos.z, -21, 21);
+          applyAreaOrDirectDamage(
+            gs.peterPos,
+            3.2,
+            58,
+            1.3,
+            [11032055, 2282478, 16777215],
+            "#c084fc",
+            0.95
+          );
+          spawnHitParticles(gs.peterPos, 26, [11032055, 2282478, 16777215], 1.35);
+          spawnFloatingText(gs.peterPos, "ЭНДЕР-ТЕЛЕПОРТ!", "#c084fc");
           return;
         }
       }
@@ -4030,57 +4500,166 @@ function Widget() {
         }
       }
       if (!msg || typeof msg !== "object") return;
+      if (msg.senderId && msg.senderId === localPeerUidRef.current) return;
       const gs = gameStateRef.current;
+      if (role === "host" && msg.senderId && hostConnsRef.current.size > 0) {
+        const senderEntry = hostConnsRef.current.get(msg.senderId);
+        const assignedSlot = senderEntry?.slot || 2;
+        const relayed = { ...msg, slot: assignedSlot };
+        hostConnsRef.current.forEach((entry, peerUid) => {
+          if (peerUid !== msg.senderId && entry.conn && entry.conn.open) {
+            try {
+              entry.conn.send(relayed);
+            } catch {
+            }
+          }
+        });
+        msg = relayed;
+      }
+      const targetSlot = msg.slot || 2;
       if (msg.type === "ping") {
         sendNetPacket({ type: "pong", ts: msg.ts });
       } else if (msg.type === "hero" && msg.heroId) {
-        swapRemotePlayerHero(msg.heroId);
+        if (targetSlot === 3) {
+          swapPlayer3Hero(msg.heroId);
+        } else {
+          swapRemotePlayerHero(msg.heroId);
+        }
       } else if (msg.type === "start") {
         const myCfg = selectedHeroRef.current;
         resetMatch(myCfg);
         if (role === "guest") {
-          gs.peterPos.set(2.6, 0, -2.6);
-          gs.peterRotY = -Math.PI / 4;
-          gs.enemyPos.set(-2.6, 0, 2.6);
+          const mySlot = msg.slot || 2;
+          if (mySlot === 3) {
+            gs.peterPos.set(0, 0, 4.2);
+            gs.peterRotY = Math.PI;
+          } else {
+            gs.peterPos.set(2.8, 0, -2.8);
+            gs.peterRotY = -Math.PI / 4;
+          }
+          gs.enemyPos.set(-2.8, 0, 2.8);
           gs.enemyRotY = 3 * Math.PI / 4;
           cameraStateRef.current.targetFocus.copy(gs.peterPos);
           cameraStateRef.current.currentFocus.copy(gs.peterPos);
         }
-        swapRemotePlayerHero(msg.heroId || remoteHeroIdRef.current);
+        if (msg.heroId) {
+          swapRemotePlayerHero(msg.heroId);
+        }
         setMpOpen(false);
         setGameScreen("arena");
       } else if (msg.type === "state") {
-        if (typeof msg.x === "number" && typeof msg.z === "number") {
-          gs.enemyPos.set(msg.x, 0, msg.z);
-        }
-        if (typeof msg.rotY === "number") {
-          gs.enemyRotY = msg.rotY;
-        }
-        if (typeof msg.hp === "number") {
-          gs.enemyHp = msg.hp;
-          setRemoteHp(msg.hp);
-        }
-        if (typeof msg.maxHp === "number") {
-          setRemoteMaxHp(msg.maxHp);
-        }
-        if (msg.heroId && msg.heroId !== remoteHeroIdRef.current) {
-          swapRemotePlayerHero(msg.heroId);
+        if (targetSlot === 3) {
+          if (!gs.player3Active) {
+            swapPlayer3Hero(msg.heroId || remote3HeroIdRef.current);
+          }
+          if (typeof msg.x === "number" && typeof msg.z === "number") {
+            gs.player3Pos.set(msg.x, 0, msg.z);
+          }
+          if (typeof msg.rotY === "number") {
+            gs.player3RotY = msg.rotY;
+          }
+          if (typeof msg.hp === "number") {
+            gs.player3Hp = msg.hp;
+            setRemote3Hp(msg.hp);
+          }
+          if (msg.heroId && msg.heroId !== remote3HeroIdRef.current) {
+            swapPlayer3Hero(msg.heroId);
+          }
+        } else {
+          if (typeof msg.x === "number" && typeof msg.z === "number") {
+            gs.enemyPos.set(msg.x, 0, msg.z);
+          }
+          if (typeof msg.rotY === "number") {
+            gs.enemyRotY = msg.rotY;
+          }
+          if (typeof msg.hp === "number") {
+            gs.enemyHp = msg.hp;
+            setRemoteHp(msg.hp);
+          }
+          if (typeof msg.maxHp === "number") {
+            setRemoteMaxHp(msg.maxHp);
+          }
+          if (msg.heroId && msg.heroId !== remoteHeroIdRef.current) {
+            swapRemotePlayerHero(msg.heroId);
+          }
         }
       } else if (msg.type === "skill" && msg.skillKey) {
         triggerRemoteSkillEffect(msg.skillKey);
       }
     },
-    [sendNetPacket, swapRemotePlayerHero, triggerRemoteSkillEffect]
+    [sendNetPacket, swapRemotePlayerHero, swapPlayer3Hero, triggerRemoteSkillEffect]
   );
   const attachPeerConnection = useCallback(
     (conn, role) => {
+      if (role === "host") {
+        const currentCount = hostConnsRef.current.size;
+        if (currentCount >= 2) {
+          try {
+            conn.close();
+          } catch {
+          }
+          return;
+        }
+        const assignedSlot = Array.from(hostConnsRef.current.values()).some((v) => v.slot === 2) ? 3 : 2;
+        const connUid = String(conn.peer || `guest_${Date.now()}_${assignedSlot}`);
+        hostConnsRef.current.set(connUid, {
+          conn,
+          slot: assignedSlot,
+          heroId: assignedSlot === 3 ? "uzi" : "chicken"
+        });
+        peerConnRef.current = conn;
+        conn.on("open", () => {
+          setPeerStatus("connected");
+          setPeerRole("host");
+          setPeerErrorText("");
+          setConnectedPeersCount(hostConnsRef.current.size);
+          if (assignedSlot === 3) {
+            swapPlayer3Hero("uzi");
+          }
+          conn.send({
+            type: "hero",
+            senderId: localPeerUidRef.current,
+            slot: 2,
+            heroId: selectedHeroRef.current.id
+          });
+        });
+        conn.on("data", (raw) => {
+          const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+          if (parsed && typeof parsed === "object") {
+            parsed.slot = assignedSlot;
+            if (!parsed.senderId) parsed.senderId = connUid;
+          }
+          handleIncomingNetPacket(parsed, "host");
+        });
+        conn.on("close", () => {
+          hostConnsRef.current.delete(connUid);
+          const rem = hostConnsRef.current.size;
+          setConnectedPeersCount(rem);
+          if (assignedSlot === 3) {
+            gameStateRef.current.player3Active = false;
+            if (sceneObjectsRef.current.player3Rig) {
+              sceneObjectsRef.current.player3Rig.root.visible = false;
+            }
+          }
+          if (rem === 0) {
+            setPeerStatus("waiting");
+            peerConnRef.current = null;
+          }
+        });
+        conn.on("error", (err) => {
+          setPeerErrorText(formatPeerErrorReason(err));
+        });
+        return;
+      }
       peerConnRef.current = conn;
       conn.on("open", () => {
         setPeerStatus("connected");
         setPeerRole(role);
         setPeerErrorText("");
+        setConnectedPeersCount(1);
         conn.send({
           type: "hero",
+          senderId: localPeerUidRef.current,
           heroId: selectedHeroRef.current.id
         });
       });
@@ -4090,6 +4669,7 @@ function Widget() {
       conn.on("close", () => {
         setPeerStatus("offline");
         setPeerRole("none");
+        setConnectedPeersCount(0);
         peerConnRef.current = null;
       });
       conn.on("error", (err) => {
@@ -4097,9 +4677,16 @@ function Widget() {
         setPeerErrorText(formatPeerErrorReason(err));
       });
     },
-    [handleIncomingNetPacket]
+    [handleIncomingNetPacket, swapPlayer3Hero]
   );
   const disconnectPeer = useCallback(() => {
+    hostConnsRef.current.forEach((entry) => {
+      try {
+        entry.conn?.close();
+      } catch {
+      }
+    });
+    hostConnsRef.current.clear();
     try {
       peerConnRef.current?.close();
     } catch {
@@ -4120,6 +4707,11 @@ function Widget() {
     peerInstanceRef.current = null;
     rawRtcDcRef.current = null;
     rawRtcPcRef.current = null;
+    gameStateRef.current.player3Active = false;
+    if (sceneObjectsRef.current.player3Rig) {
+      sceneObjectsRef.current.player3Rig.root.visible = false;
+    }
+    setConnectedPeersCount(0);
     setPeerStatus("offline");
     setPeerRole("none");
     setRoomCode("");
@@ -4590,17 +5182,79 @@ function Widget() {
   }, [disconnectPeer]);
   const spawnCustomEnemy = useCallback(
     (spawnType) => {
-      const { scene, fabricBump, extraEnemies } = sceneObjectsRef.current;
+      const { scene, fabricBump, extraEnemies, sandboxProps } = sceneObjectsRef.current;
       const gs = gameStateRef.current;
       if (!scene || !fabricBump) return;
       const spawnAroundPeter = (offsetDist, angleOffset) => {
         const ang = gs.peterRotY + angleOffset;
         return new THREE.Vector3(
-          THREE.MathUtils.clamp(gs.peterPos.x + Math.sin(ang) * offsetDist, -15.5, 15.5),
+          THREE.MathUtils.clamp(gs.peterPos.x + Math.sin(ang) * offsetDist, -21, 21),
           0,
-          THREE.MathUtils.clamp(gs.peterPos.z + Math.cos(ang) * offsetDist, -15.5, 15.5)
+          THREE.MathUtils.clamp(gs.peterPos.z + Math.cos(ang) * offsetDist, -21, 21)
         );
       };
+      if (spawnType === "wall") {
+        const pos = spawnAroundPeter(2.8, 0);
+        const wall = new THREE.Mesh(
+          new THREE.BoxGeometry(2.6, 1.35, 0.45),
+          new THREE.MeshStandardMaterial({ color: 4674921, roughness: 0.5, metalness: 0.6 })
+        );
+        wall.position.set(pos.x, 0.675, pos.z);
+        wall.rotation.y = gs.peterRotY;
+        wall.castShadow = true;
+        wall.receiveShadow = true;
+        scene.add(wall);
+        sandboxProps.push(wall);
+        spawnHitParticles(pos, 8, [3718648, 16777215], 0.7);
+        return;
+      }
+      if (spawnType === "barrel") {
+        const pos = spawnAroundPeter(2.6, (Math.random() - 0.5) * 0.8);
+        const barrel = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.35, 0.35, 0.85, 14),
+          new THREE.MeshStandardMaterial({ color: 14427686, emissive: 10033947, emissiveIntensity: 0.4 })
+        );
+        barrel.position.set(pos.x, 0.425, pos.z);
+        barrel.castShadow = true;
+        barrel.receiveShadow = true;
+        scene.add(barrel);
+        extraEnemies.push({
+          id: gs.nextEnemyId++,
+          type: "creep",
+          rig: barrel,
+          pos,
+          rotY: 0,
+          hp: 25,
+          maxHp: 25,
+          speed: 0,
+          attackCooldown: 99,
+          hitTimer: 0
+        });
+        spawnHitParticles(pos, 8, [15680580, 16436245], 0.7);
+        setActiveEnemiesCount((gs.enemyHp > 0 ? 1 : 0) + extraEnemies.length);
+        return;
+      }
+      if (spawnType === "dummy") {
+        const rig = buildSteveHeroRig(fabricBump, 440020);
+        const pos = spawnAroundPeter(3, 0);
+        rig.root.position.copy(pos);
+        scene.add(rig.root);
+        extraEnemies.push({
+          id: gs.nextEnemyId++,
+          type: "chicken",
+          rig,
+          pos,
+          rotY: gs.peterRotY + Math.PI,
+          hp: 300,
+          maxHp: 300,
+          speed: 0,
+          attackCooldown: 99,
+          hitTimer: 0
+        });
+        spawnHitParticles(pos, 10, [440020, 16777215], 0.8);
+        setActiveEnemiesCount((gs.enemyHp > 0 ? 1 : 0) + extraEnemies.length);
+        return;
+      }
       if (spawnType === "chicken") {
         const rig = buildChickenBossRig(fabricBump);
         const pos = spawnAroundPeter(3.4, (Math.random() - 0.5) * 1.4);
@@ -4621,7 +5275,7 @@ function Widget() {
         spawnHitParticles(pos, 10, [16436245, 16347926], 0.8);
       } else if (spawnType === "creep_wave") {
         for (let i = -1; i <= 1; i++) {
-          const mesh = buildCreepMesh("dire");
+          const mesh = buildCreepMesh();
           const pos = spawnAroundPeter(3.2, i * 0.45);
           mesh.position.copy(pos);
           scene.add(mesh);
@@ -4640,8 +5294,8 @@ function Widget() {
           spawnHitParticles(pos, 6, [15680580, 16707722], 0.65);
         }
       } else if (spawnType === "squall") {
-        const rig = buildChickenBossRig(fabricBump);
-        rig.root.scale.setScalar(1.32);
+        const rig = buildPudgeHeroRig(fabricBump, 8702998);
+        rig.root.scale.setScalar(1.28);
         const pos = spawnAroundPeter(4, 0);
         rig.root.position.copy(pos);
         scene.add(rig.root);
@@ -4651,26 +5305,30 @@ function Widget() {
           rig,
           pos,
           rotY: 0,
-          hp: 160,
-          maxHp: 160,
+          hp: 180,
+          maxHp: 180,
           speed: 2.05,
           attackCooldown: 1.2,
           hitTimer: 0
         });
-        spawnHitParticles(pos, 16, [14427686, 16347926, 16707722], 1.1);
+        spawnHitParticles(pos, 16, [8702998, 16347926, 16707722], 1.1);
       }
       setActiveEnemiesCount((gs.enemyHp > 0 ? 1 : 0) + extraEnemies.length);
     },
     [spawnHitParticles]
   );
   const clearSpawnedEnemies = useCallback(() => {
-    const { scene, extraEnemies } = sceneObjectsRef.current;
+    const { scene, extraEnemies, sandboxProps } = sceneObjectsRef.current;
     if (!scene) return;
     for (const e of extraEnemies) {
       const obj = "root" in e.rig ? e.rig.root : e.rig;
       scene.remove(obj);
     }
     extraEnemies.length = 0;
+    for (const p of sandboxProps) {
+      scene.remove(p);
+    }
+    sandboxProps.length = 0;
     setActiveEnemiesCount(gameStateRef.current.enemyHp > 0 ? 1 : 0);
   }, []);
   const resetMatch = useCallback(
@@ -4736,16 +5394,27 @@ function Widget() {
     resetMatch(heroCfg);
     if (peerStatusRef.current === "connected") {
       swapRemotePlayerHero(remoteHeroIdRef.current);
-      if (peerRoleRef.current === "guest") {
+      if (peerRoleRef.current === "host") {
+        let slotIdx = 2;
+        hostConnsRef.current.forEach((entry) => {
+          entry.conn?.send({
+            type: "start",
+            senderId: localPeerUidRef.current,
+            slot: slotIdx,
+            heroId: heroCfg.id
+          });
+          slotIdx++;
+        });
+      } else {
         const gs = gameStateRef.current;
-        gs.peterPos.set(2.6, 0, -2.6);
+        gs.peterPos.set(2.8, 0, -2.8);
         gs.peterRotY = -Math.PI / 4;
-        gs.enemyPos.set(-2.6, 0, 2.6);
+        gs.enemyPos.set(-2.8, 0, 2.8);
         gs.enemyRotY = 3 * Math.PI / 4;
         cameraStateRef.current.targetFocus.copy(gs.peterPos);
         cameraStateRef.current.currentFocus.copy(gs.peterPos);
+        sendNetPacket({ type: "start", heroId: heroCfg.id });
       }
-      sendNetPacket({ type: "start", heroId: heroCfg.id });
     }
     setGameScreen("arena");
   };
@@ -4822,12 +5491,11 @@ function Widget() {
     scene.background = new THREE.Color(725280);
     scene.fog = new THREE.FogExp2(1252401, 0.013);
     sceneObjectsRef.current.scene = scene;
-    const textures = createQuahogDotaTextures();
-    sceneObjectsRef.current.waterTex = textures.waterTex;
+    const textures = createSandboxGridTextures();
     sceneObjectsRef.current.fabricBump = textures.fabricBump;
     const width = canvas.clientWidth || 640;
     const height = canvas.clientHeight || width * 0.5625;
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.5, 140);
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.5, 160);
     const renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
@@ -4837,55 +5505,39 @@ function Widget() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    scene.add(new THREE.HemisphereLight(14742270, 1976635, 1.15));
-    const sunLight = new THREE.DirectionalLight(16776171, 2.35);
-    sunLight.position.set(-14, 24, 16);
+    scene.add(new THREE.HemisphereLight(16317180, 1976635, 1.3));
+    const sunLight = new THREE.DirectionalLight(16776171, 2.3);
+    sunLight.position.set(-16, 28, 18);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
     sunLight.shadow.camera.near = 4;
-    sunLight.shadow.camera.far = 65;
-    const sBound = 22;
+    sunLight.shadow.camera.far = 75;
+    const sBound = 26;
     sunLight.shadow.camera.left = -sBound;
     sunLight.shadow.camera.right = sBound;
     sunLight.shadow.camera.top = sBound;
     sunLight.shadow.camera.bottom = -sBound;
     sunLight.shadow.bias = -5e-4;
     scene.add(sunLight);
-    const direRim = new THREE.DirectionalLight(16478597, 0.85);
-    direRim.position.set(18, 12, -18);
+    const direRim = new THREE.DirectionalLight(3718648, 0.8);
+    direRim.position.set(18, 14, -18);
     scene.add(direRim);
     const ground = new THREE.Mesh(
-      new THREE.BoxGeometry(MAP_HALF * 2, 1.2, MAP_HALF * 2),
+      new THREE.BoxGeometry(MAP_HALF * 2, 1, MAP_HALF * 2),
       new THREE.MeshStandardMaterial({
         map: textures.mapTex,
-        roughness: 0.88,
-        metalness: 0.04
+        roughness: 0.78,
+        metalness: 0.08
       })
     );
-    ground.position.y = -0.6;
+    ground.position.y = -0.5;
     ground.receiveShadow = true;
     scene.add(ground);
-    const riverStrip = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.5, MAP_HALF * 2.75),
-      new THREE.MeshPhysicalMaterial({
-        map: textures.waterTex,
-        color: 3718648,
-        roughness: 0.16,
-        metalness: 0.18,
-        transparent: true,
-        opacity: 0.8
-      })
-    );
-    riverStrip.rotation.x = -Math.PI / 2;
-    riverStrip.rotation.z = Math.PI / 4;
-    riverStrip.position.y = 0.015;
-    riverStrip.receiveShadow = true;
-    scene.add(riverStrip);
-    const { towers, torches, spinners } = buildQuahogLandmarksAndTowers(scene);
+    const { towers, torches, spinners } = buildFlatSandboxArena(scene);
     sceneObjectsRef.current.towers = towers;
     sceneObjectsRef.current.torches = torches;
     sceneObjectsRef.current.spinners = spinners;
@@ -4893,10 +5545,14 @@ function Widget() {
     const peterRig = buildHeroRigById(initialCfg.id, textures.fabricBump, initialCfg.ringColor);
     peterRig.root.scale.setScalar(initialCfg.scale);
     const enemyRig = buildChickenBossRig(textures.fabricBump, 15680580);
+    const player3Rig = buildUziHeroRig(textures.fabricBump, 3718648);
+    player3Rig.root.visible = false;
     scene.add(peterRig.root);
     scene.add(enemyRig.root);
+    scene.add(player3Rig.root);
     sceneObjectsRef.current.peterRig = peterRig;
     sceneObjectsRef.current.enemyRig = enemyRig;
+    sceneObjectsRef.current.player3Rig = player3Rig;
     const ambientMotes = [];
     for (let i = 0; i < 36; i++) {
       const isRadiantSide = i % 2 === 0;
@@ -4965,13 +5621,13 @@ function Widget() {
       const moveUp = dyPx * worldPerPixel / sinPitch;
       camSt.targetFocus.x = THREE.MathUtils.clamp(
         camSt.targetFocus.x + moveRight * rightX + moveUp * upX,
-        -15.5,
-        15.5
+        -21,
+        21
       );
       camSt.targetFocus.z = THREE.MathUtils.clamp(
         camSt.targetFocus.z + moveRight * rightZ + moveUp * upZ,
-        -15.5,
-        15.5
+        -21,
+        21
       );
     };
     const onContextMenu = (e) => e.preventDefault();
@@ -5130,38 +5786,6 @@ function Widget() {
     let lastTime = performance.now();
     let lastUiSync = 0;
     let elapsed = 0;
-    const spawnCreepWave = () => {
-      const lanes = ["top", "mid", "bot"];
-      lanes.forEach((lane) => {
-        const pts = LANE_WAYPOINTS[lane];
-        const rMesh = buildCreepMesh("radiant");
-        rMesh.position.copy(pts[0]);
-        scene.add(rMesh);
-        sceneObjectsRef.current.creeps.push({
-          mesh: rMesh,
-          faction: "radiant",
-          lane,
-          waypoints: pts,
-          wpIndex: 1,
-          hp: 40,
-          speed: 2.1
-        });
-        const dPts = [...pts].reverse();
-        const dMesh = buildCreepMesh("dire");
-        dMesh.position.copy(dPts[0]);
-        scene.add(dMesh);
-        sceneObjectsRef.current.creeps.push({
-          mesh: dMesh,
-          faction: "dire",
-          lane,
-          waypoints: dPts,
-          wpIndex: 1,
-          hp: 40,
-          speed: 2.1
-        });
-      });
-    };
-    spawnCreepWave();
     const tick = (now) => {
       const dt = Math.min((now - lastTime) / 1e3, 0.1);
       lastTime = now;
@@ -5192,9 +5816,7 @@ function Widget() {
         gs.waveTimer -= dt;
         if (gs.waveTimer <= 0) {
           gs.waveTimer = 12;
-          if (sceneObjectsRef.current.creeps.length < 30) {
-            spawnCreepWave();
-          }
+          if (sceneObjectsRef.current.creeps.length < 30) ;
         }
         const creeps = sceneObjectsRef.current.creeps;
         for (let i = creeps.length - 1; i >= 0; i--) {
@@ -5673,6 +6295,13 @@ function Widget() {
           activeEnemy.root.rotation.y = gs.enemyRotY;
           activeEnemy.torso.position.y = 0.64 + Math.sin(elapsed * 5) * 0.035;
           activeEnemy.rightArm.rotation.set(gs.enemyAttack !== "none" ? -1.5 : -0.7, 0, 0.2);
+          if (sceneObjectsRef.current.player3Rig) {
+            const p3Rig = sceneObjectsRef.current.player3Rig;
+            p3Rig.root.visible = gs.player3Active && gs.player3Hp > 0;
+            p3Rig.root.position.copy(gs.player3Pos);
+            p3Rig.root.rotation.y = gs.player3RotY;
+            p3Rig.torso.position.y = 0.62 + Math.sin(elapsed * 5.5) * 0.03;
+          }
         }
         if (impactRing) {
           const mat = impactRing.material;
@@ -5779,7 +6408,7 @@ function Widget() {
       canvas.removeEventListener("wheel", onWheel);
       renderer.dispose();
     };
-  }, [spawnHitParticles, spawnFloatingText, applyAreaOrDirectDamage, getNearestEnemyPos]);
+  }, [spawnHitParticles, spawnFloatingText, applyAreaOrDirectDamage, getNearestEnemyPos, sendNetPacket]);
   const handleLaneFocusChange = (val) => {
     if (!val) return;
     const next = val;
@@ -5790,20 +6419,20 @@ function Widget() {
       cam.targetFocus.copy(gameStateRef.current.peterPos);
       cam.targetZoom = 15.5;
       setCameraMode("follow");
-    } else if (next === "top") {
+    } else if (next === "north") {
       cam.followHero = false;
-      cam.targetFocus.set(-10.5, 0, -10.5);
-      cam.targetZoom = 15;
+      cam.targetFocus.set(-12, 0, -12);
+      cam.targetZoom = 18;
       setCameraMode("free");
-    } else if (next === "mid") {
+    } else if (next === "center") {
       cam.followHero = false;
       cam.targetFocus.set(0, 0, 0);
-      cam.targetZoom = 14.5;
+      cam.targetZoom = 17.5;
       setCameraMode("free");
-    } else if (next === "bot") {
+    } else if (next === "south") {
       cam.followHero = false;
-      cam.targetFocus.set(9.5, 0, 9.5);
-      cam.targetZoom = 15;
+      cam.targetFocus.set(12, 0, 12);
+      cam.targetZoom = 18;
       setCameraMode("free");
     }
   };
@@ -5869,7 +6498,11 @@ function Widget() {
                         children: [
                           /* @__PURE__ */ jsx("span", { className: "material-icons !text-base me-1.5", children: "wifi_tethering" }),
                           "Онлайн-мультиплеер",
-                          peerStatus === "connected" && /* @__PURE__ */ jsx(Badge, { variant: "secondary", className: "ms-2 px-1.5 py-0 text-[10px] bg-emerald-500/20 text-emerald-300 border-emerald-500/40", children: "P2P 1v1" }),
+                          peerStatus === "connected" && /* @__PURE__ */ jsxs(Badge, { variant: "secondary", className: "ms-2 px-1.5 py-0 text-[10px] bg-emerald-500/20 text-emerald-300 border-emerald-500/40", children: [
+                            "P2P ",
+                            Math.min(3, 1 + connectedPeersCount),
+                            "/3"
+                          ] }),
                           peerStatus === "waiting" && roomCode && /* @__PURE__ */ jsx(Badge, { variant: "outline", className: "ms-2 px-1.5 py-0 text-[10px] font-mono", children: roomCode })
                         ]
                       }
@@ -5887,7 +6520,7 @@ function Widget() {
                       /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5", children: [
                         /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
                           /* @__PURE__ */ jsx("span", { className: "material-icons !text-base text-primary", children: "hub" }),
-                          /* @__PURE__ */ jsx("span", { className: "text-xs sm:text-sm font-bold text-foreground", children: "Сетевая игра 1 на 1 (STUN + OpenRelay TURN)" }),
+                          /* @__PURE__ */ jsx("span", { className: "text-xs sm:text-sm font-bold text-foreground", children: "Сетевая игра до 3 игроков (STUN + OpenRelay TURN)" }),
                           /* @__PURE__ */ jsxs(
                             Badge,
                             {
@@ -6045,8 +6678,11 @@ function Widget() {
                           ] }),
                           peerStatus === "connected" && /* @__PURE__ */ jsxs("div", { className: "text-[11px] font-medium text-emerald-500 flex items-center gap-1", children: [
                             /* @__PURE__ */ jsx("span", { className: "material-icons !text-xs", children: "check_circle" }),
-                            "Соперник: ",
-                            HERO_ROSTER.find((h) => h.id === remoteHeroId)?.name || "Выбирает героя"
+                            "В комнате (",
+                            Math.min(3, 1 + connectedPeersCount),
+                            "/3): ",
+                            HERO_ROSTER.find((h) => h.id === remoteHeroId)?.name,
+                            gameStateRef.current.player3Active && ` и ${HERO_ROSTER.find((h) => h.id === remote3HeroId)?.name}`
                           ] })
                         ] })
                       ] }) : (
@@ -6347,7 +6983,7 @@ function Widget() {
                         className: "h-9 px-5 font-bold shadow-sm",
                         children: [
                           /* @__PURE__ */ jsx("span", { className: "material-icons !text-base me-1.5", children: "play_arrow" }),
-                          peerStatus === "connected" ? "В ОНЛАЙН-ДУЭЛЬ 1v1" : "В БОЙ НА АРЕНУ"
+                          peerStatus === "connected" ? `В ОНЛАЙН-ПЕСОЧНИЦУ (${Math.min(3, 1 + connectedPeersCount)}/3)` : "В ПЛОСКУЮ ПЕСОЧНИЦУ"
                         ]
                       }
                     )
@@ -6396,7 +7032,8 @@ function Widget() {
                       }
                     )
                   ] }),
-                  spawnMenuOpen && /* @__PURE__ */ jsxs("div", { className: "w-56 rounded-lg bg-card/95 backdrop-blur-sm border border-border p-2 flex flex-col gap-1.5", children: [
+                  spawnMenuOpen && /* @__PURE__ */ jsxs("div", { className: "w-60 rounded-lg bg-card/95 backdrop-blur-sm border border-border p-2 flex flex-col gap-1.5", children: [
+                    /* @__PURE__ */ jsx("div", { className: "text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-1", children: "Враги и Боссы" }),
                     /* @__PURE__ */ jsxs(
                       Button,
                       {
@@ -6438,10 +7075,59 @@ function Widget() {
                         onClick: () => spawnCustomEnemy("squall"),
                         children: [
                           /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1.5", children: [
-                            /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm text-orange-500", children: "local_fire_department" }),
-                            "Мега-Босс Тьмы"
+                            /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm text-lime-500", children: "phishing" }),
+                            "Босс Пудж (Танк)"
                           ] }),
-                          /* @__PURE__ */ jsx("span", { className: "text-[11px] text-muted-foreground tabular-nums", children: "160 HP" })
+                          /* @__PURE__ */ jsx("span", { className: "text-[11px] text-muted-foreground tabular-nums", children: "180 HP" })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsx("div", { className: "text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-1 pt-1 border-t border-border", children: "Объекты песочницы" }),
+                    /* @__PURE__ */ jsxs(
+                      Button,
+                      {
+                        variant: "ghost",
+                        size: "sm",
+                        className: "justify-between h-8 px-2 text-xs",
+                        onClick: () => spawnCustomEnemy("dummy"),
+                        children: [
+                          /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1.5", children: [
+                            /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm text-cyan-400", children: "accessibility_new" }),
+                            "Манекен Стива (Тест)"
+                          ] }),
+                          /* @__PURE__ */ jsx("span", { className: "text-[11px] text-muted-foreground tabular-nums", children: "300 HP" })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs(
+                      Button,
+                      {
+                        variant: "ghost",
+                        size: "sm",
+                        className: "justify-between h-8 px-2 text-xs",
+                        onClick: () => spawnCustomEnemy("barrel"),
+                        children: [
+                          /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1.5", children: [
+                            /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm text-red-500", children: "local_fire_department" }),
+                            "Взрывная бочка"
+                          ] }),
+                          /* @__PURE__ */ jsx("span", { className: "text-[11px] text-muted-foreground tabular-nums", children: "25 HP" })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs(
+                      Button,
+                      {
+                        variant: "ghost",
+                        size: "sm",
+                        className: "justify-between h-8 px-2 text-xs",
+                        onClick: () => spawnCustomEnemy("wall"),
+                        children: [
+                          /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1.5", children: [
+                            /* @__PURE__ */ jsx("span", { className: "material-icons !text-sm text-sky-400", children: "view_in_ar" }),
+                            "Стальная баррикада"
+                          ] }),
+                          /* @__PURE__ */ jsx("span", { className: "text-[11px] text-muted-foreground tabular-nums", children: "Блок" })
                         ]
                       }
                     )
@@ -6532,8 +7218,8 @@ function Widget() {
           ] }),
           /* @__PURE__ */ jsxs("div", { className: "flex flex-col gap-1 min-w-0", children: [
             /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-1", children: [
-              /* @__PURE__ */ jsx("span", { className: "text-xs font-medium text-muted-foreground truncate", children: peerStatus === "connected" ? `${HERO_ROSTER.find((h) => h.id === remoteHeroId)?.name || "Игрок 2"} (P2P)` : "Босс (Тьма)" }),
-              /* @__PURE__ */ jsx("span", { className: "text-xs sm:text-sm font-medium text-foreground tabular-nums", children: enemyHp > 0 ? fmt(enemyHp, 0) : peerStatus === "connected" ? "0" : "Возрожд." })
+              /* @__PURE__ */ jsx("span", { className: "text-xs font-medium text-muted-foreground truncate", children: peerStatus === "connected" ? gameStateRef.current.player3Active ? `P2P (1+${connectedPeersCount}/3): ${HERO_ROSTER.find((h) => h.id === remoteHeroId)?.name || "И2"} / ${HERO_ROSTER.find((h) => h.id === remote3HeroId)?.name || "И3"}` : `${HERO_ROSTER.find((h) => h.id === remoteHeroId)?.name || "Игрок 2"} (P2P)` : "Босс (Тьма)" }),
+              /* @__PURE__ */ jsx("span", { className: "text-xs sm:text-sm font-medium text-foreground tabular-nums", children: enemyHp > 0 ? gameStateRef.current.player3Active ? `${fmt(enemyHp, 0)} / ${fmt(remote3Hp, 0)}` : fmt(enemyHp, 0) : peerStatus === "connected" ? "0" : "Возрожд." })
             ] }),
             /* @__PURE__ */ jsx(
               Progress,
@@ -6561,15 +7247,15 @@ function Widget() {
             ToggleGroup,
             {
               type: "single",
-              label: "Сектор камеры (стрелки / ПКМ — обзор)",
+              label: "Сектор песочницы (стрелки / ПКМ — обзор)",
               value: laneFocus,
               onValueChange: handleLaneFocusChange,
               dir: DIR,
               children: [
                 /* @__PURE__ */ jsx(ToggleGroupItem, { value: "overview", children: "Герой" }),
-                /* @__PURE__ */ jsx(ToggleGroupItem, { value: "top", children: "Топ" }),
-                /* @__PURE__ */ jsx(ToggleGroupItem, { value: "mid", children: "Мид" }),
-                /* @__PURE__ */ jsx(ToggleGroupItem, { value: "bot", children: "Бот" })
+                /* @__PURE__ */ jsx(ToggleGroupItem, { value: "north", children: "Север" }),
+                /* @__PURE__ */ jsx(ToggleGroupItem, { value: "center", children: "Центр" }),
+                /* @__PURE__ */ jsx(ToggleGroupItem, { value: "south", children: "Юг" })
               ]
             }
           ),
@@ -7094,8 +7780,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     --color-red-500: oklch(63.7% .237 25.331);
     --color-orange-500: oklch(70.5% .213 47.604);
     --color-amber-500: oklch(76.9% .188 70.08);
+    --color-lime-500: oklch(76.8% .233 130.85);
     --color-emerald-300: oklch(84.5% .143 164.978);
     --color-emerald-500: oklch(69.6% .17 162.48);
+    --color-cyan-400: oklch(78.9% .154 211.53);
+    --color-sky-400: oklch(74.6% .16 232.661);
     --color-sky-500: oklch(68.5% .169 237.323);
     --color-white: #fff;
     --spacing: .25rem;
@@ -7798,6 +8487,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     width: calc(var(--spacing) * 56);
   }
 
+  .w-60 {
+    width: calc(var(--spacing) * 60);
+  }
+
   .w-\[18px\] {
     width: 18px;
   }
@@ -8441,6 +9134,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     padding-inline-end: calc(var(--spacing) * 9);
   }
 
+  .pt-1 {
+    padding-top: calc(var(--spacing) * 1);
+  }
+
   .pt-2 {
     padding-top: calc(var(--spacing) * 2);
   }
@@ -8584,6 +9281,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     color: var(--color-amber-500);
   }
 
+  .text-cyan-400 {
+    color: var(--color-cyan-400);
+  }
+
   .text-destructive {
     color: var(--color-destructive);
   }
@@ -8608,6 +9309,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     color: var(--color-foreground);
   }
 
+  .text-lime-500 {
+    color: var(--color-lime-500);
+  }
+
   .text-muted-foreground {
     color: var(--color-muted-foreground);
   }
@@ -8622,6 +9327,14 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
   .text-primary-foreground {
     color: var(--color-primary-foreground);
+  }
+
+  .text-red-500 {
+    color: var(--color-red-500);
+  }
+
+  .text-sky-400 {
+    color: var(--color-sky-400);
   }
 
   .text-sky-500 {
@@ -9660,4 +10373,4 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   initial-value: "";
 }
 
-</style><link href="https://www.gstatic.com/_/mss/search-next/_/ss/k=search-next.ss.oqvXibm7ULA.L.B1.O/am=AC4A-AAMMTAYAQ/d=1/ed=1/dg=2/rs=AE5fCmQ7LdlqdQSKQnaeCM13bGDwTtmAjQ/ee=/m=capy_widget_colors_live" rel="stylesheet"></head><body class="" style="overflow: hidden; height: 100vh;"><div id="root"><div dir="ltr" lang="ru" class="w-full h-[100vh] max-h-[100vh] overflow-hidden bg-card text-foreground flex flex-col select-none font-sans"><div class="relative w-full overflow-hidden border-b border-border h-[100vh] max-h-[100vh] flex-1 flex flex-col"><div class="relative z-20 flex-1 bg-background/88 backdrop-blur-md flex flex-col justify-between p-3 sm:p-4 h-[100vh] max-h-[100vh] overflow-hidden"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 shrink-0"><div class="flex items-center gap-2"><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-primary text-primary-foreground"><span class="truncate">QUAHOG ARENA 3D</span></div><span class="text-sm sm:text-base font-bold text-foreground truncate">Выбор героя</span></div><div class="flex items-center gap-2 flex-wrap"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] border text-foreground active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold shadow-sm border-border bg-card/90 hover:bg-muted"><span class="material-icons !text-base me-1.5">download</span>Скачать HTML</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-secondary hover:bg-secondary-hover active:bg-secondary-hover/90 text-foreground h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold shadow-sm border border-primary/40"><span class="material-icons !text-base me-1.5">wifi_tethering</span>Онлайн-мультиплеер</button></div></div><div class="flex-1 min-h-0 overflow-y-auto overscroll-contain py-2.5 pr-1"><div class="w-full min-h-full grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"><div class="sm:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-1.5"><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:opacity-90 px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-primary/15 hover:bg-primary/20 border-primary text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(34, 197, 94);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Питер Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">115 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(239, 68, 68);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Стьюи Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">90 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(56, 189, 248);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Брайан Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">95 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(245, 158, 11);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гленн Куагмайр</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">100 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(59, 130, 246);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Джо Суонсон</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">130 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(250, 204, 21);"></span><span class="text-[10px] text-muted-foreground truncate">Куахог</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гигантский Цыплёнок</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">125 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(168, 85, 247);"></span><span class="text-[10px] text-muted-foreground truncate">Спецгость</span></div><div class="text-xs font-bold truncate leading-tight w-full">Владимир Путин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">135 HP</div></button></div><div class="sm:col-span-5 rounded-xl bg-card/95 border border-border p-2.5 flex flex-col gap-2"><div class="relative h-28 sm:h-36 w-full rounded-lg bg-muted/60 overflow-hidden border border-border/60"><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-muted text-foreground absolute top-1.5 start-1.5"><span class="truncate">Силач Спунер-стрит</span></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1"><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">Q</span><span class="material-icons !text-xs text-foreground">sports_mma</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Хук</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Мощный удар (18 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">W</span><span class="material-icons !text-xs text-foreground">sports_bar</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пиво</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Щит + лечение (+15 HP)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">E</span><span class="material-icons !text-xs text-foreground">bolt</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пузо</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Волна животом (30 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">R</span><span class="material-icons !text-xs text-foreground">cyclone</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Bird Word</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Вихрь по области (50 ур.)</span></div></div></div></div></div><div class="shrink-0 mt-auto z-30 rounded-xl bg-card/98 backdrop-blur-md border border-border px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-lg"><div class="text-xs sm:text-sm text-muted-foreground truncate">Выбран: <strong class="text-foreground">Питер Гриффин</strong> (115 HP)</div><div class="flex items-center gap-2 ms-auto"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold"><span class="material-icons !text-base me-1">wifi_tethering</span>Код комнаты</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-primary text-primary-foreground border border-transparent hover:bg-primary-hover active:opacity-90 h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold shadow-sm"><span class="material-icons !text-base me-1.5">play_arrow</span>В БОЙ НА АРЕНУ</button></div></div></div></div></div></div></body></html>
+</style><link href="https://www.gstatic.com/_/mss/search-next/_/ss/k=search-next.ss.oqvXibm7ULA.L.B1.O/am=AC4A-AAMMTAYAQ/d=1/ed=1/dg=2/rs=AE5fCmQ7LdlqdQSKQnaeCM13bGDwTtmAjQ/ee=/m=capy_widget_colors_live" rel="stylesheet"></head><body class="" style="overflow: hidden; height: 100vh;"><div id="root"><div dir="ltr" lang="ru" class="w-full h-[100vh] max-h-[100vh] overflow-hidden bg-card text-foreground flex flex-col select-none font-sans"><div class="relative w-full overflow-hidden border-b border-border h-[100vh] max-h-[100vh] flex-1 flex flex-col"><div class="relative z-20 flex-1 bg-background/88 backdrop-blur-md flex flex-col justify-between p-3 sm:p-4 h-[100vh] max-h-[100vh] overflow-hidden"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 shrink-0"><div class="flex items-center gap-2"><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-primary text-primary-foreground"><span class="truncate">QUAHOG ARENA 3D</span></div><span class="text-sm sm:text-base font-bold text-foreground truncate">Выбор героя</span></div><div class="flex items-center gap-2 flex-wrap"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] border text-foreground active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold shadow-sm border-border bg-card/90 hover:bg-muted"><span class="material-icons !text-base me-1.5">download</span>Скачать HTML</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-secondary hover:bg-secondary-hover active:bg-secondary-hover/90 text-foreground h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold shadow-sm border border-primary/40"><span class="material-icons !text-base me-1.5">wifi_tethering</span>Онлайн-мультиплеер</button></div></div><div class="flex-1 min-h-0 overflow-y-auto overscroll-contain py-2.5 pr-1"><div class="w-full min-h-full grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"><div class="sm:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-1.5"><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:opacity-90 px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-primary/15 hover:bg-primary/20 border-primary text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(34, 197, 94);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Питер Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">115 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(239, 68, 68);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Стьюи Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">90 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(56, 189, 248);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Брайан Гриффин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">95 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(245, 158, 11);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гленн Куагмайр</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">100 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(59, 130, 246);"></span><span class="text-[10px] text-muted-foreground truncate">Гриффины</span></div><div class="text-xs font-bold truncate leading-tight w-full">Джо Суонсон</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">130 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(250, 204, 21);"></span><span class="text-[10px] text-muted-foreground truncate">Куахог</span></div><div class="text-xs font-bold truncate leading-tight w-full">Гигантский Цыплёнок</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">125 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(168, 85, 247);"></span><span class="text-[10px] text-muted-foreground truncate">Спецгость</span></div><div class="text-xs font-bold truncate leading-tight w-full">Владимир Путин</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">135 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(192, 132, 252);"></span><span class="text-[10px] text-muted-foreground truncate">Murder Drones</span></div><div class="text-xs font-bold truncate leading-tight w-full">Узи Дорман</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">105 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(132, 204, 22);"></span><span class="text-[10px] text-muted-foreground truncate">Dota 2</span></div><div class="text-xs font-bold truncate leading-tight w-full">Пудж (Мясник)</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">165 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(232, 121, 249);"></span><span class="text-[10px] text-muted-foreground truncate">Dota 2</span></div><div class="text-xs font-bold truncate leading-tight w-full">Инвокер</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">100 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(249, 115, 22);"></span><span class="text-[10px] text-muted-foreground truncate">Team Fortress 2</span></div><div class="text-xs font-bold truncate leading-tight w-full">Поджигатель (Pyro)</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">125 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(220, 38, 38);"></span><span class="text-[10px] text-muted-foreground truncate">Team Fortress 2</span></div><div class="text-xs font-bold truncate leading-tight w-full">Пулемётчик (Heavy)</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">160 HP</div></button><button class="gc-button font-sans whitespace-nowrap text-sm font-medium transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[&quot;&quot;] active:bg-accent px-4 py-2 rounded-full h-auto text-start border flex flex-col items-stretch justify-start gap-0.5 shadow-none bg-card/90 hover:bg-muted border-border text-foreground"><div class="flex items-center justify-between gap-1 w-full"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: rgb(6, 182, 212);"></span><span class="text-[10px] text-muted-foreground truncate">Minecraft</span></div><div class="text-xs font-bold truncate leading-tight w-full">Стив</div><div class="text-[10px] text-muted-foreground tabular-nums w-full">130 HP</div></button></div><div class="sm:col-span-5 rounded-xl bg-card/95 border border-border p-2.5 flex flex-col gap-2"><div class="relative h-28 sm:h-36 w-full rounded-lg bg-muted/60 overflow-hidden border border-border/60"><div class="gc-badge inline-flex items-center shrink-0 max-w-full overflow-hidden whitespace-nowrap text-ellipsis rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium transition-colors select-none shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card bg-muted text-foreground absolute top-1.5 start-1.5"><span class="truncate">Силач Спунер-стрит</span></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1"><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">Q</span><span class="material-icons !text-xs text-foreground">sports_mma</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Хук</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Мощный удар (20 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">W</span><span class="material-icons !text-xs text-foreground">sports_bar</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пиво</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Лечение +18 HP и кружка</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">E</span><span class="material-icons !text-xs text-foreground">bolt</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Пузо</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Волна животом (32 ур.)</span></div><div class="rounded-md bg-muted/80 border border-border p-1 flex flex-col items-center text-center"><div class="flex items-center gap-1"><span class="text-[9px] font-bold text-primary">R</span><span class="material-icons !text-xs text-foreground">cyclone</span></div><span class="text-[10px] font-bold text-foreground truncate w-full">Bird Word</span><span class="text-[8px] leading-tight text-muted-foreground line-clamp-2 w-full">Вихрь по области (55 ур.)</span></div></div></div></div></div><div class="shrink-0 mt-auto z-30 rounded-xl bg-card/98 backdrop-blur-md border border-border px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-lg"><div class="text-xs sm:text-sm text-muted-foreground truncate">Выбран: <strong class="text-foreground">Питер Гриффин</strong> (115 HP)</div><div class="flex items-center gap-2 ms-auto"><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none shadow-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-card border border-border text-foreground hover:bg-muted active:bg-accent h-8 px-3 text-xs rounded-full after:-inset-y-2 font-semibold"><span class="material-icons !text-base me-1">wifi_tethering</span>Код комнаты</button><button class="gc-button font-sans inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer relative overflow-visible focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50 select-none max-w-full after:absolute after:inset-x-0 after:content-[&quot;&quot;] bg-primary text-primary-foreground border border-transparent hover:bg-primary-hover active:opacity-90 h-8 px-3 text-xs rounded-full after:-inset-y-2 font-bold shadow-sm"><span class="material-icons !text-base me-1.5">play_arrow</span>В ПЛОСКУЮ ПЕСОЧНИЦУ</button></div></div></div></div></div></div></body></html>
